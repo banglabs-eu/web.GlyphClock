@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kontakt",
-      "text": "Máte-li dotazy k těmto zásadám ochrany osobních údajů, kontaktujte nás na <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Máte-li dotazy k těmto zásadám ochrany osobních údajů, kontaktujte nás na <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Zpět na GlyphClock</a> &middot; Vytvořil <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

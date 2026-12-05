@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kuntatt",
-      "text": "Jekk għandek mistoqsijiet dwar din il-politika tal-privatezza, ikkuntattjana fuq <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Jekk għandek mistoqsijiet dwar din il-politika tal-privatezza, ikkuntattjana fuq <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Lura lejn GlyphClock</a> &middot; Maħluq minn <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

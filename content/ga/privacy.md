@@ -35,7 +35,7 @@
     },
     {
       "heading": "Teagmháil",
-      "text": "Má tá ceisteanna agat faoin bpolasaí príobháideachta seo, déan teagmháil linn ag <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Má tá ceisteanna agat faoin bpolasaí príobháideachta seo, déan teagmháil linn ag <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Ar ais go GlyphClock</a> &middot; Cruthaithe ag <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

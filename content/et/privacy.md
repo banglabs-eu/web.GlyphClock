@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kontakt",
-      "text": "Kui teil on küsimusi selle privaatsuspoliitika kohta, võtke meiega ühendust aadressil <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Kui teil on küsimusi selle privaatsuspoliitika kohta, võtke meiega ühendust aadressil <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Tagasi GlyphClocki juurde</a> &middot; Loonud <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

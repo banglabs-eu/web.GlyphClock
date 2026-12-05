@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kapcsolat",
-      "text": "Ha kérdése van ezzel az adatvédelmi irányelvvel kapcsolatban, kérjük, lépjen kapcsolatba velünk a <a href=\"https://bang-labs.eu\">bang-labs.eu</a> oldalon."
+      "text": "Ha kérdése van ezzel az adatvédelmi irányelvvel kapcsolatban, kérjük, lépjen kapcsolatba velünk a <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> oldalon."
     }
   ],
   "footer": "<a href=\"index.html\">Vissza a GlyphClockhoz</a> &middot; Készítette a <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

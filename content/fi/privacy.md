@@ -35,7 +35,7 @@
     },
     {
       "heading": "Yhteystiedot",
-      "text": "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, ota meihin yhteyttä osoitteessa <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, ota meihin yhteyttä osoitteessa <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Takaisin GlyphClockiin</a> &middot; Luonut <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

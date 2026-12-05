@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kontakti",
-      "text": "Ja jums ir jautājumi par šo privātuma politiku, lūdzu, sazinieties ar mums vietnē <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Ja jums ir jautājumi par šo privātuma politiku, lūdzu, sazinieties ar mums vietnē <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Atpakaļ uz GlyphClock</a> &middot; Izveidoja <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

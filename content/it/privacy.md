@@ -35,7 +35,7 @@
     },
     {
       "heading": "Contatti",
-      "text": "Per domande su questa informativa sulla privacy, contattaci su <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Per domande su questa informativa sulla privacy, contattaci su <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Torna a GlyphClock</a> &middot; Creato da <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

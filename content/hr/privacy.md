@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kontakt",
-      "text": "Ako imate pitanja o ovim pravilima privatnosti, kontaktirajte nas na <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Ako imate pitanja o ovim pravilima privatnosti, kontaktirajte nas na <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Natrag na GlyphClock</a> &middot; Izradio <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

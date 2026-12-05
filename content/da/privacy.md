@@ -35,7 +35,7 @@
     },
     {
       "heading": "Kontakt",
-      "text": "Hvis du har spørgsmål om denne privatlivspolitik, kontakt os på <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Hvis du har spørgsmål om denne privatlivspolitik, kontakt os på <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Tilbage til GlyphClock</a> &middot; Skabt af <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."

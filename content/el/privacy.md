@@ -35,7 +35,7 @@
     },
     {
       "heading": "Επικοινωνία",
-      "text": "Εάν έχετε ερωτήσεις σχετικά με αυτήν την πολιτική απορρήτου, επικοινωνήστε μαζί μας στο <a href=\"https://bang-labs.eu\">bang-labs.eu</a>."
+      "text": "Εάν έχετε ερωτήσεις σχετικά με αυτήν την πολιτική απορρήτου, επικοινωνήστε μαζί μας στο <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a>."
     }
   ],
   "footer": "<a href=\"index.html\">Πίσω στο GlyphClock</a> &middot; Δημιουργήθηκε από <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>."
