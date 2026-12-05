@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Politica de confidențialitate | GlyphClock",
-  "description": "Politica de confidențialitate pentru widgetul Apple Watch și aplicația web GlyphClock.",
+  "description": "Politica de confidențialitate pentru aplicațiile GlyphClock pentru iPhone, iPad și Apple Watch, widgeturile lor și aplicația web.",
   "heading": "Politica de confidențialitate",
-  "updated": "Ultima actualizare: 9 martie 2026",
+  "updated": "Ultima actualizare: 5 decembrie 2026",
   "sections": [
     {
       "heading": "Prezentare generală",
-      "text": "GlyphClock este construit cu confidențialitatea ca principiu fundamental. Widgetul Apple Watch și aplicația web GlyphClock nu colectează, stochează sau transmit date personale."
+      "text": "GlyphClock este construit având confidențialitatea ca principiu fundamental. Aplicațiile GlyphClock pentru iPhone, iPad și Apple Watch, widgeturile și complicațiile lor, precum și aplicația web nu colectează și nu transmit date personale."
     },
     {
       "heading": "Colectarea datelor",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Utilizarea rețelei",
-      "text": "Widgetul Apple Watch funcționează complet offline. Nu efectuează cereri de rețea."
+      "text": "Aplicațiile pentru iPhone, iPad și Apple Watch, widgeturile și complicațiile lor funcționează complet offline și nu fac nicio solicitare de rețea."
     },
     {
       "heading": "Stocarea datelor",
-      "text": "Aplicația web stochează preferința de temă și selecția de limbă local în browserul dvs. folosind localStorage. Aceste date nu părăsesc niciodată dispozitivul dvs."
+      "text": "Aplicația pentru iPhone și iPad reține pe dispozitivul dvs. modul de afișare ales (Zi, Întunecat sau Noapte). Aplicația web stochează local în browserul dvs., folosind localStorage, setarea modului întunecat, textul de concentrare pe care îl introduceți și dacă intervalul este afișat. Niciuna dintre aceste date nu părăsește vreodată dispozitivul dvs."
     },
     {
       "heading": "Confidențialitatea copiilor",

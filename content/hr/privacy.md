@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Pravila privatnosti | GlyphClock",
-  "description": "Pravila privatnosti za GlyphClock Apple Watch widget i web aplikaciju.",
+  "description": "Pravila o privatnosti za GlyphClock aplikacije za iPhone, iPad i Apple Watch, njihove widgete i web aplikaciju.",
   "heading": "Pravila privatnosti",
-  "updated": "Posljednje ažuriranje: 9. ožujka 2026.",
+  "updated": "Posljednje ažuriranje: 5. prosinca 2026.",
   "sections": [
     {
       "heading": "Pregled",
-      "text": "GlyphClock je izgrađen s privatnošću kao temeljnim načelom. GlyphClock Apple Watch widget i web aplikacija ne prikupljaju, pohranjuju niti prenose osobne podatke."
+      "text": "GlyphClock je izrađen s privatnošću kao temeljnim načelom. GlyphClock aplikacije za iPhone, iPad i Apple Watch, njihovi widgeti i komplikacije te web aplikacija ne prikupljaju niti prenose nikakve osobne podatke."
     },
     {
       "heading": "Prikupljanje podataka",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Korištenje mreže",
-      "text": "Apple Watch widget radi potpuno offline. Ne šalje mrežne zahtjeve."
+      "text": "Aplikacije za iPhone, iPad i Apple Watch, njihovi widgeti i komplikacije rade potpuno izvanmrežno i ne šalju nikakve mrežne zahtjeve."
     },
     {
       "heading": "Pohrana podataka",
-      "text": "Web aplikacija pohranjuje vaše postavke teme i odabir jezika lokalno u vašem pregledniku pomoću localStorage. Ti podaci nikada ne napuštaju vaš uređaj."
+      "text": "Aplikacija za iPhone i iPad pamti odabrani način prikaza (Dan, Tamno ili Noć) na vašem uređaju. Web aplikacija lokalno u vašem pregledniku pomoću localStorage pohranjuje vašu postavku tamnog načina, tekst fokusa koji upišete i je li prikazan interval. Nijedan od tih podataka nikada ne napušta vaš uređaj."
     },
     {
       "heading": "Privatnost djece",

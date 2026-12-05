@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Privaatsuspoliitika | GlyphClock",
-  "description": "Privaatsuspoliitika GlyphClocki Apple Watchi vidina ja veebirakenduse jaoks.",
+  "description": "GlyphClocki iPhone'i, iPadi ja Apple Watchi rakenduste, nende vidinate ja veebirakenduse privaatsuspoliitika.",
   "heading": "Privaatsuspoliitika",
-  "updated": "Viimati uuendatud: 9. märts 2026",
+  "updated": "Viimati uuendatud: 5. detsember 2026",
   "sections": [
     {
       "heading": "Ülevaade",
-      "text": "GlyphClock on loodud privaatsust põhiprintsiibina järgides. GlyphClocki Apple Watchi vidin ja veebirakendus ei kogu, salvesta ega edasta isikuandmeid."
+      "text": "GlyphClock on loodud nii, et privaatsus on selle põhiprintsiip. GlyphClocki rakendused iPhone'ile, iPadile ja Apple Watchile, nende vidinad ja komplikatsioonid ning veebirakendus ei kogu ega edasta isikuandmeid."
     },
     {
       "heading": "Andmete kogumine",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Võrgukasutus",
-      "text": "Apple Watchi vidin töötab täielikult võrguühenduseta. See ei tee ühtegi võrgupäringut."
+      "text": "iPhone'i, iPadi ja Apple Watchi rakendused, nende vidinad ja komplikatsioonid töötavad täielikult võrguühenduseta ega tee ühtegi võrgupäringut."
     },
     {
       "heading": "Andmete salvestamine",
-      "text": "Veebirakendus salvestab teie teemaeelistuse ja keelevaliku lokaalselt teie brauserisse localStorage abil. Need andmed ei lahku kunagi teie seadmest."
+      "text": "iPhone'i ja iPadi rakendus jätab teie seadmes meelde valitud kuvarežiimi (Päev, Tume või Öö). Veebirakendus salvestab teie tumeda režiimi seade, sisestatud fookusteksti ja selle, kas intervalli näit on kuvatud, lokaalselt teie brauserisse localStorage abil. Ükski neist andmetest ei lahku kunagi teie seadmest."
     },
     {
       "heading": "Laste privaatsus",

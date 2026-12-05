@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Privatumo politika | GlyphClock",
-  "description": "Privatumo politika GlyphClock Apple Watch valdikliui ir žiniatinklio programai.",
+  "description": "GlyphClock programų, skirtų iPhone, iPad ir Apple Watch, jų valdiklių ir žiniatinklio programos privatumo politika.",
   "heading": "Privatumo politika",
-  "updated": "Paskutinį kartą atnaujinta: 2026 m. kovo 9 d.",
+  "updated": "Paskutinį kartą atnaujinta: 2026 m. gruodžio 5 d.",
   "sections": [
     {
       "heading": "Apžvalga",
-      "text": "GlyphClock sukurtas su privatumu kaip pagrindiniu principu. GlyphClock Apple Watch valdiklis ir žiniatinklio programa nerenka, nesaugo ir neperduoda jokių asmens duomenų."
+      "text": "GlyphClock sukurtas privatumą laikant pagrindiniu principu. GlyphClock programos, skirtos iPhone, iPad ir Apple Watch, jų valdikliai ir komplikacijos bei žiniatinklio programa nerenka ir neperduoda jokių asmens duomenų."
     },
     {
       "heading": "Duomenų rinkimas",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Tinklo naudojimas",
-      "text": "Apple Watch valdiklis veikia visiškai neprisijungęs. Jis nevykdo jokių tinklo užklausų."
+      "text": "Programos, skirtos iPhone, iPad ir Apple Watch, jų valdikliai ir komplikacijos veikia visiškai neprisijungę ir nesiunčia jokių tinklo užklausų."
     },
     {
       "heading": "Duomenų saugojimas",
-      "text": "Žiniatinklio programa saugo jūsų temos nuostatą ir kalbos pasirinkimą lokaliai naršyklėje naudodama localStorage. Šie duomenys niekada nepalieka jūsų įrenginio."
+      "text": "iPhone ir iPad programa jūsų įrenginyje įsimena pasirinktą rodinio režimą (Diena, Tamsus arba Naktis). Žiniatinklio programa jūsų naršyklėje lokaliai, naudodama localStorage, saugo tamsaus režimo nuostatą, jūsų įvestą dėmesio tekstą ir tai, ar rodomas intervalas. Nė vieni iš šių duomenų niekada nepalieka jūsų įrenginio."
     },
     {
       "heading": "Vaikų privatumas",

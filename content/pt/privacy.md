@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Política de Privacidade | GlyphClock",
-  "description": "Política de privacidade para o widget Apple Watch e a aplicação web GlyphClock.",
+  "description": "Política de privacidade das aplicações GlyphClock para iPhone, iPad e Apple Watch, dos respetivos widgets e da aplicação web.",
   "heading": "Política de Privacidade",
-  "updated": "Última atualização: 9 de março de 2026",
+  "updated": "Última atualização: 5 de dezembro de 2026",
   "sections": [
     {
       "heading": "Visão geral",
-      "text": "O GlyphClock foi construído com a privacidade como princípio fundamental. O widget Apple Watch e a aplicação web GlyphClock não recolhem, armazenam ou transmitem quaisquer dados pessoais."
+      "text": "O GlyphClock foi criado com a privacidade como princípio fundamental. As aplicações GlyphClock para iPhone, iPad e Apple Watch, os respetivos widgets e complicações e a aplicação web não recolhem nem transmitem quaisquer dados pessoais."
     },
     {
       "heading": "Recolha de dados",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Utilização de rede",
-      "text": "O widget Apple Watch funciona totalmente offline. Não faz quaisquer pedidos de rede."
+      "text": "As aplicações para iPhone, iPad e Apple Watch, os respetivos widgets e complicações funcionam totalmente offline e não fazem quaisquer pedidos de rede."
     },
     {
       "heading": "Armazenamento de dados",
-      "text": "A aplicação web armazena a sua preferência de tema e seleção de idioma localmente no seu navegador usando localStorage. Estes dados nunca saem do seu dispositivo."
+      "text": "A aplicação para iPhone e iPad memoriza no seu dispositivo o modo de visualização escolhido (Dia, Escuro ou Noite). A aplicação web armazena localmente no seu navegador, usando localStorage, a sua definição de modo escuro, o texto de foco que escreve e se o intervalo é apresentado. Nenhum destes dados sai alguma vez do seu dispositivo."
     },
     {
       "heading": "Privacidade das crianças",

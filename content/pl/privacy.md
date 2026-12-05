@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Polityka prywatności | GlyphClock",
-  "description": "Polityka prywatności dla widgetu Apple Watch i aplikacji webowej GlyphClock.",
+  "description": "Polityka prywatności aplikacji GlyphClock na iPhone'a, iPada i Apple Watch, ich widżetów oraz aplikacji webowej.",
   "heading": "Polityka prywatności",
-  "updated": "Ostatnia aktualizacja: 9 marca 2026",
+  "updated": "Ostatnia aktualizacja: 5 grudnia 2026",
   "sections": [
     {
       "heading": "Przegląd",
-      "text": "GlyphClock został zbudowany z prywatnością jako podstawową zasadą. Widget GlyphClock dla Apple Watch i aplikacja webowa nie zbierają, nie przechowują ani nie przesyłają żadnych danych osobowych."
+      "text": "GlyphClock powstał z prywatnością jako podstawową zasadą. Aplikacje GlyphClock na iPhone'a, iPada i Apple Watch, ich widżety i komplikacje oraz aplikacja webowa nie zbierają ani nie przesyłają żadnych danych osobowych."
     },
     {
       "heading": "Zbieranie danych",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Użycie sieci",
-      "text": "Widget Apple Watch działa całkowicie offline. Nie wykonuje żadnych żądań sieciowych."
+      "text": "Aplikacje na iPhone'a, iPada i Apple Watch, ich widżety i komplikacje działają całkowicie offline i nie wysyłają żadnych żądań sieciowych."
     },
     {
       "heading": "Przechowywanie danych",
-      "text": "Aplikacja webowa przechowuje preferencje motywu i wybór języka lokalnie w przeglądarce za pomocą localStorage. Te dane nigdy nie opuszczają urządzenia."
+      "text": "Aplikacja na iPhone'a i iPada zapamiętuje na urządzeniu wybrany tryb wyświetlania (Dzień, Ciemny lub Noc). Aplikacja webowa przechowuje lokalnie w przeglądarce za pomocą localStorage ustawienie trybu ciemnego, wpisany tekst skupienia oraz informację, czy wyświetlany jest interwał. Żadne z tych danych nigdy nie opuszczają urządzenia."
     },
     {
       "heading": "Prywatność dzieci",

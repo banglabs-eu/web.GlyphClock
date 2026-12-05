@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Zásady ochrany osobných údajov | GlyphClock",
-  "description": "Zásady ochrany osobných údajov pre widget GlyphClock pre Apple Watch a webovú aplikáciu.",
+  "description": "Zásady ochrany súkromia aplikácií GlyphClock pre iPhone, iPad a Apple Watch, ich widgetov a webovej aplikácie.",
   "heading": "Zásady ochrany osobných údajov",
-  "updated": "Posledná aktualizácia: 9. marca 2026",
+  "updated": "Posledná aktualizácia: 5. decembra 2026",
   "sections": [
     {
       "heading": "Prehľad",
-      "text": "GlyphClock je vytvorený s ochranou súkromia ako základným princípom. Widget GlyphClock pre Apple Watch a webová aplikácia nezhromažďujú, neukladajú ani neprenášajú žiadne osobné údaje."
+      "text": "GlyphClock je navrhnutý s ochranou súkromia ako základným princípom. Aplikácie GlyphClock pre iPhone, iPad a Apple Watch, ich widgety a komplikácie ani webová aplikácia nezhromažďujú ani neprenášajú žiadne osobné údaje."
     },
     {
       "heading": "Zhromažďovanie údajov",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Využitie siete",
-      "text": "Widget pre Apple Watch funguje úplne offline. Nevykonáva žiadne sieťové požiadavky."
+      "text": "Aplikácie pre iPhone, iPad a Apple Watch, ich widgety a komplikácie fungujú úplne offline a neodosielajú žiadne sieťové požiadavky."
     },
     {
       "heading": "Ukladanie údajov",
-      "text": "Webová aplikácia ukladá vaše preferencie témy a výber jazyka lokálne v prehliadači pomocou localStorage. Tieto údaje nikdy neopustia vaše zariadenie."
+      "text": "Aplikácia pre iPhone a iPad si vo vašom zariadení pamätá zvolený režim zobrazenia (Deň, Tmavý alebo Noc). Webová aplikácia ukladá lokálne v prehliadači pomocou localStorage vaše nastavenie tmavého režimu, text zamerania, ktorý napíšete, a to, či sa zobrazuje interval. Žiadne z týchto údajov nikdy neopustia vaše zariadenie."
     },
     {
       "heading": "Ochrana súkromia detí",

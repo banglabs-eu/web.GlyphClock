@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "プライバシーポリシー | GlyphClock",
-  "description": "GlyphClock Apple Watchウィジェットおよびウェブアプリのプライバシーポリシー。",
+  "description": "iPhone、iPad、Apple Watch用GlyphClockアプリ、そのウィジェット、およびウェブアプリのプライバシーポリシー。",
   "heading": "プライバシーポリシー",
-  "updated": "最終更新日: 2026年3月9日",
+  "updated": "最終更新日: 2026年12月5日",
   "sections": [
     {
       "heading": "概要",
-      "text": "GlyphClockはプライバシーを基本原則として構築されています。GlyphClock Apple Watchウィジェットおよびウェブアプリは、個人データの収集、保存、送信を一切行いません。"
+      "text": "GlyphClockはプライバシーを基本原則として設計されています。iPhone、iPad、Apple Watch用GlyphClockアプリ、そのウィジェットとコンプリケーション、およびウェブアプリは、個人データを一切収集・送信しません。"
     },
     {
       "heading": "データ収集",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "ネットワーク使用",
-      "text": "Apple Watchウィジェットは完全にオフラインで動作します。ネットワークリクエストは一切行いません。"
+      "text": "iPhone、iPad、Apple Watch用アプリ、そのウィジェットとコンプリケーションは完全にオフラインで動作し、ネットワーク通信を一切行いません。"
     },
     {
       "heading": "データ保存",
-      "text": "ウェブアプリはテーマ設定と言語選択をlocalStorageを使用してブラウザにローカル保存します。このデータがデバイスから外部に送信されることはありません。"
+      "text": "iPhone・iPad用アプリは、選択した表示モード（昼、ダーク、夜）をデバイスに記憶します。ウェブアプリは、ダークモードの設定、入力したフォーカステキスト、インターバル表示の有無をlocalStorageを使用してブラウザにローカル保存します。これらのデータがデバイスから外部に送信されることはありません。"
     },
     {
       "heading": "お子様のプライバシー",

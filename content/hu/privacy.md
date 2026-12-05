@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Adatvédelmi irányelvek | GlyphClock",
-  "description": "Adatvédelmi irányelvek a GlyphClock Apple Watch widgethez és webalkalmazáshoz.",
+  "description": "Adatvédelmi irányelvek a GlyphClock iPhone-, iPad- és Apple Watch-alkalmazásaihoz, azok widgetjeihez és a webalkalmazáshoz.",
   "heading": "Adatvédelmi irányelvek",
-  "updated": "Utolsó frissítés: 2026. március 9.",
+  "updated": "Utolsó frissítés: 2026. december 5.",
   "sections": [
     {
       "heading": "Áttekintés",
-      "text": "A GlyphClock az adatvédelmet alapelvként kezeli. A GlyphClock Apple Watch widget és webalkalmazás nem gyűjt, tárol vagy továbbít személyes adatokat."
+      "text": "A GlyphClock alapelve az adatvédelem. A GlyphClock iPhone-, iPad- és Apple Watch-alkalmazásai, azok widgetjei és komplikációi, valamint a webalkalmazás nem gyűjtenek és nem továbbítanak semmilyen személyes adatot."
     },
     {
       "heading": "Adatgyűjtés",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Hálózathasználat",
-      "text": "Az Apple Watch widget teljesen offline működik. Nem küld hálózati kéréseket."
+      "text": "Az iPhone-, iPad- és Apple Watch-alkalmazások, azok widgetjei és komplikációi teljesen offline működnek, és nem küldenek hálózati kéréseket."
     },
     {
       "heading": "Adattárolás",
-      "text": "A webalkalmazás a témabeállítást és a nyelvválasztást helyben tárolja a böngészőjében a localStorage segítségével. Ezek az adatok soha nem hagyják el az eszközét."
+      "text": "Az iPhone- és iPad-alkalmazás az eszközén megjegyzi a kiválasztott megjelenítési módot (Nappal, Sötét vagy Éjszaka). A webalkalmazás a sötét mód beállítását, a beírt fókuszszöveget és azt, hogy látható-e az intervallum, helyben tárolja a böngészőjében a localStorage segítségével. Ezek közül egyik adat sem hagyja el soha az eszközét."
     },
     {
       "heading": "Gyermekek adatvédelme",

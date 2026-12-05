@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Privātuma politika | GlyphClock",
-  "description": "Privātuma politika GlyphClock Apple Watch logrīkam un tīmekļa lietotnei.",
+  "description": "Konfidencialitātes politika GlyphClock lietotnēm iPhone, iPad un Apple Watch, to logrīkiem un tīmekļa lietotnei.",
   "heading": "Privātuma politika",
-  "updated": "Pēdējo reizi atjaunināts: 2026. gada 9. marts",
+  "updated": "Pēdējo reizi atjaunināts: 2026. gada 5. decembris",
   "sections": [
     {
       "heading": "Pārskats",
-      "text": "GlyphClock ir veidots ar privātumu kā pamatprincipu. GlyphClock Apple Watch logrīks un tīmekļa lietotne neievāc, neglabā un nepārsūta nekādus personas datus."
+      "text": "GlyphClock ir veidots ar privātumu kā pamatprincipu. GlyphClock lietotnes iPhone, iPad un Apple Watch, to logrīki un komplikācijas, kā arī tīmekļa lietotne nevāc un nepārsūta nekādus personas datus."
     },
     {
       "heading": "Datu vākšana",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Tīkla izmantošana",
-      "text": "Apple Watch logrīks darbojas pilnībā bezsaistē. Tas neveic nekādus tīkla pieprasījumus."
+      "text": "Lietotnes iPhone, iPad un Apple Watch, to logrīki un komplikācijas darbojas pilnībā bezsaistē un neveic nekādus tīkla pieprasījumus."
     },
     {
       "heading": "Datu glabāšana",
-      "text": "Tīmekļa lietotne saglabā jūsu motīva izvēli un valodas atlasi lokāli jūsu pārlūkprogrammā, izmantojot localStorage. Šie dati nekad neatstāj jūsu ierīci."
+      "text": "iPhone un iPad lietotne jūsu ierīcē atceras izvēlēto attēlojuma režīmu (Diena, Tumšs vai Nakts). Tīmekļa lietotne lokāli jūsu pārlūkprogrammā, izmantojot localStorage, saglabā tumšā režīma iestatījumu, jūsu ievadīto fokusa tekstu un to, vai tiek rādīts intervāls. Neviens no šiem datiem nekad neatstāj jūsu ierīci."
     },
     {
       "heading": "Bērnu privātums",

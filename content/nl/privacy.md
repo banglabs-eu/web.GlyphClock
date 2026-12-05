@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Privacybeleid | GlyphClock",
-  "description": "Privacybeleid voor de GlyphClock Apple Watch-widget en webapp.",
+  "description": "Privacybeleid voor de GlyphClock-apps voor iPhone, iPad en Apple Watch, hun widgets en de webapp.",
   "heading": "Privacybeleid",
-  "updated": "Laatst bijgewerkt: 9 maart 2026",
+  "updated": "Laatst bijgewerkt: 5 december 2026",
   "sections": [
     {
       "heading": "Overzicht",
-      "text": "GlyphClock is gebouwd met privacy als kernprincipe. De GlyphClock Apple Watch-widget en webapp verzamelen, bewaren of verzenden geen persoonlijke gegevens."
+      "text": "GlyphClock is gebouwd met privacy als kernprincipe. De GlyphClock-apps voor iPhone, iPad en Apple Watch, hun widgets en complicaties en de webapp verzamelen of verzenden geen persoonsgegevens."
     },
     {
       "heading": "Gegevensverzameling",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Netwerkgebruik",
-      "text": "De Apple Watch-widget werkt volledig offline. Er worden geen netwerkverzoeken gedaan."
+      "text": "De apps voor iPhone, iPad en Apple Watch, hun widgets en complicaties werken volledig offline en doen geen netwerkverzoeken."
     },
     {
       "heading": "Gegevensopslag",
-      "text": "De webapp slaat uw themavoorkeur en taalkeuze lokaal op in uw browser via localStorage. Deze gegevens verlaten nooit uw apparaat."
+      "text": "De app voor iPhone en iPad onthoudt de gekozen weergavemodus (Dag, Donker of Nacht) op uw apparaat. De webapp slaat uw instelling voor de donkere modus, de focustekst die u typt en of de intervalweergave zichtbaar is lokaal op in uw browser via localStorage. Geen van deze gegevens verlaat ooit uw apparaat."
     },
     {
       "heading": "Privacy van kinderen",

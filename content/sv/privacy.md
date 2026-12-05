@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Integritetspolicy | GlyphClock",
-  "description": "Integritetspolicy för GlyphClock Apple Watch-widget och webbapp.",
+  "description": "Integritetspolicy för GlyphClock-apparna för iPhone, iPad och Apple Watch, deras widgetar och webbappen.",
   "heading": "Integritetspolicy",
-  "updated": "Senast uppdaterad: 9 mars 2026",
+  "updated": "Senast uppdaterad: 5 december 2026",
   "sections": [
     {
       "heading": "Översikt",
-      "text": "GlyphClock är byggt med integritet som en grundprincip. GlyphClock Apple Watch-widgeten och webbappen samlar inte in, lagrar eller överför några personuppgifter."
+      "text": "GlyphClock är byggd med integritet som grundprincip. GlyphClock-apparna för iPhone, iPad och Apple Watch, deras widgetar och komplikationer samt webbappen samlar inte in eller överför några personuppgifter."
     },
     {
       "heading": "Datainsamling",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Nätverksanvändning",
-      "text": "Apple Watch-widgeten fungerar helt offline. Den gör inga nätverksförfrågningar."
+      "text": "Apparna för iPhone, iPad och Apple Watch, deras widgetar och komplikationer fungerar helt offline och gör inga nätverksanrop."
     },
     {
       "heading": "Datalagring",
-      "text": "Webbappen lagrar ditt temaval och språkval lokalt i din webbläsare via localStorage. Dessa data lämnar aldrig din enhet."
+      "text": "Appen för iPhone och iPad kommer ihåg ditt valda visningsläge (Dag, Mörk eller Natt) på din enhet. Webbappen lagrar din inställning för mörkt läge, fokustexten du skriver och om intervallvisningen visas, lokalt i din webbläsare via localStorage. Ingen av dessa data lämnar någonsin din enhet."
     },
     {
       "heading": "Barns integritet",

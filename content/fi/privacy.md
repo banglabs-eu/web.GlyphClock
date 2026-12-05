@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Tietosuojakäytäntö | GlyphClock",
-  "description": "Tietosuojakäytäntö GlyphClock Apple Watch -widgetille ja verkkosovellukselle.",
+  "description": "Tietosuojakäytäntö GlyphClockin iPhone-, iPad- ja Apple Watch -sovelluksille, niiden widgeteille ja verkkosovellukselle.",
   "heading": "Tietosuojakäytäntö",
-  "updated": "Viimeksi päivitetty: 9. maaliskuuta 2026",
+  "updated": "Viimeksi päivitetty: 5. joulukuuta 2026",
   "sections": [
     {
       "heading": "Yleiskatsaus",
-      "text": "GlyphClock on rakennettu yksityisyys perusperiaatteena. GlyphClock Apple Watch -widget ja verkkosovellus eivät kerää, tallenna tai lähetä henkilötietoja."
+      "text": "GlyphClock on suunniteltu yksityisyys perusperiaatteena. GlyphClockin iPhone-, iPad- ja Apple Watch -sovellukset, niiden widgetit ja komplikaatiot sekä verkkosovellus eivät kerää eivätkä välitä henkilötietoja."
     },
     {
       "heading": "Tietojen kerääminen",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Verkon käyttö",
-      "text": "Apple Watch -widget toimii täysin offline-tilassa. Se ei tee verkko­pyyntöjä."
+      "text": "iPhone-, iPad- ja Apple Watch -sovellukset, niiden widgetit ja komplikaatiot toimivat täysin ilman verkkoyhteyttä eivätkä tee verkkopyyntöjä."
     },
     {
       "heading": "Tietojen tallennus",
-      "text": "Verkkosovellus tallentaa teemavalintasi ja kielivalintasi paikallisesti selaimeen localStoragen avulla. Nämä tiedot eivät koskaan poistu laitteeltasi."
+      "text": "iPhone- ja iPad-sovellus muistaa valitsemasi näyttötilan (Päivä, Tumma tai Yö) laitteellasi. Verkkosovellus tallentaa tumman tilan asetuksesi, kirjoittamasi fokustekstin ja sen, onko välinäyttö näkyvissä, paikallisesti selaimeen localStoragen avulla. Mikään näistä tiedoista ei koskaan poistu laitteeltasi."
     },
     {
       "heading": "Lasten yksityisyys",

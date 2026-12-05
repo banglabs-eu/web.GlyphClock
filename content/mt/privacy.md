@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Politika tal-Privatezza | GlyphClock",
-  "description": "Politika tal-privatezza għall-widget tal-Apple Watch u l-app tal-web GlyphClock.",
+  "description": "Politika tal-privatezza għall-apps GlyphClock għal iPhone, iPad u Apple Watch, il-widgets tagħhom u l-app tal-web.",
   "heading": "Politika tal-Privatezza",
-  "updated": "Aġġornat l-aħħar: 9 ta' Marzu 2026",
+  "updated": "Aġġornat l-aħħar: 5 ta' Diċembru 2026",
   "sections": [
     {
       "heading": "Ħarsa ġenerali",
-      "text": "GlyphClock huwa mibni bil-privatezza bħala prinċipju ewlieni. Il-widget tal-Apple Watch u l-app tal-web GlyphClock ma jiġbrux, ma jaħżnux u ma jittrażmettux data personali."
+      "text": "GlyphClock inbena bil-privatezza bħala prinċipju fundamentali. L-apps GlyphClock għal iPhone, iPad u Apple Watch, il-widgets u l-kumplikazzjonijiet tagħhom, u l-app tal-web ma jiġbru u ma jibagħtu l-ebda data personali."
     },
     {
       "heading": "Ġbir tad-Data",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Użu tan-Netwerk",
-      "text": "Il-widget tal-Apple Watch jaħdem kompletament offline. Ma jagħmel l-ebda talbiet tan-netwerk."
+      "text": "L-apps għal iPhone, iPad u Apple Watch, il-widgets u l-kumplikazzjonijiet tagħhom jaħdmu kompletament offline u ma jagħmlu l-ebda talba fuq in-netwerk."
     },
     {
       "heading": "Ħażna tad-Data",
-      "text": "L-app tal-web taħżen il-preferenza tat-tema tiegħek u l-għażla tal-lingwa lokalment fil-browser tiegħek permezz ta' localStorage. Din id-data qatt ma titlaq mill-apparat tiegħek."
+      "text": "L-app għal iPhone u iPad tiftakar il-modalità tal-wiri li tagħżel (Jum, Skur jew Lejl) fuq l-apparat tiegħek. L-app tal-web taħżen lokalment fil-browser tiegħek permezz ta' localStorage l-issettjar tal-modalità skura, it-test tal-fokus li tikteb, u jekk l-intervall jintweriex. L-ebda parti minn din id-data qatt ma titlaq mill-apparat tiegħek."
     },
     {
       "heading": "Privatezza tat-Tfal",

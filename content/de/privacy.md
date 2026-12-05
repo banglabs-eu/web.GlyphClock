@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Datenschutzrichtlinie | GlyphClock",
-  "description": "Datenschutzrichtlinie für das GlyphClock Apple Watch-Widget und die Web-App.",
+  "description": "Datenschutzrichtlinie für die GlyphClock-Apps für iPhone, iPad und Apple Watch, ihre Widgets und die Web-App.",
   "heading": "Datenschutzrichtlinie",
-  "updated": "Zuletzt aktualisiert: 9. März 2026",
+  "updated": "Zuletzt aktualisiert: 5. Dezember 2026",
   "sections": [
     {
       "heading": "Überblick",
-      "text": "GlyphClock wurde mit Datenschutz als Kernprinzip entwickelt. Das GlyphClock Apple Watch-Widget und die Web-App sammeln, speichern oder übertragen keine persönlichen Daten."
+      "text": "GlyphClock wurde mit Datenschutz als Grundprinzip entwickelt. Die GlyphClock-Apps für iPhone, iPad und Apple Watch, ihre Widgets und Komplikationen sowie die Web-App erfassen oder übertragen keinerlei personenbezogene Daten."
     },
     {
       "heading": "Datenerfassung",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Netzwerknutzung",
-      "text": "Das Apple Watch-Widget funktioniert vollständig offline. Es stellt keine Netzwerkanfragen."
+      "text": "Die Apps für iPhone, iPad und Apple Watch, ihre Widgets und Komplikationen funktionieren vollständig offline und stellen keine Netzwerkanfragen."
     },
     {
       "heading": "Datenspeicherung",
-      "text": "Die Web-App speichert Ihre Designeinstellung und Sprachauswahl lokal in Ihrem Browser über localStorage. Diese Daten verlassen niemals Ihr Gerät."
+      "text": "Die App für iPhone und iPad merkt sich den gewählten Anzeigemodus (Tag, Dunkel oder Nacht) auf Ihrem Gerät. Die Web-App speichert Ihre Einstellung für den Dunkelmodus, den von Ihnen eingegebenen Fokustext und ob die Intervallanzeige eingeblendet ist, lokal in Ihrem Browser über localStorage. Keine dieser Daten verlässt jemals Ihr Gerät."
     },
     {
       "heading": "Datenschutz für Kinder",

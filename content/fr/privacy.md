@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Politique de confidentialité | GlyphClock",
-  "description": "Politique de confidentialité pour le widget Apple Watch et l'application web GlyphClock.",
+  "description": "Politique de confidentialité des apps GlyphClock pour iPhone, iPad et Apple Watch, de leurs widgets et de l'application web.",
   "heading": "Politique de confidentialité",
-  "updated": "Dernière mise à jour : 9 mars 2026",
+  "updated": "Dernière mise à jour : 5 décembre 2026",
   "sections": [
     {
       "heading": "Aperçu",
-      "text": "GlyphClock est conçu avec la confidentialité comme principe fondamental. Le widget Apple Watch et l'application web GlyphClock ne collectent, ne stockent et ne transmettent aucune donnée personnelle."
+      "text": "GlyphClock est conçu avec la confidentialité comme principe fondamental. Les apps GlyphClock pour iPhone, iPad et Apple Watch, leurs widgets et complications, ainsi que l'application web ne collectent ni ne transmettent aucune donnée personnelle."
     },
     {
       "heading": "Collecte de données",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Utilisation du réseau",
-      "text": "Le widget Apple Watch fonctionne entièrement hors ligne. Il n'effectue aucune requête réseau."
+      "text": "Les apps pour iPhone, iPad et Apple Watch, leurs widgets et complications fonctionnent entièrement hors ligne et n'effectuent aucune requête réseau."
     },
     {
       "heading": "Stockage des données",
-      "text": "L'application web stocke votre préférence de thème et votre sélection de langue localement dans votre navigateur via localStorage. Ces données ne quittent jamais votre appareil."
+      "text": "L'app pour iPhone et iPad mémorise sur votre appareil le mode d'affichage choisi (Jour, Sombre ou Nuit). L'application web stocke localement dans votre navigateur, via localStorage, votre réglage du mode sombre, le texte de concentration que vous saisissez et l'affichage ou non de l'intervalle. Aucune de ces données ne quitte jamais votre appareil."
     },
     {
       "heading": "Confidentialité des enfants",

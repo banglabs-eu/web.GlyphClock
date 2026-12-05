@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Política de privacidad | GlyphClock",
-  "description": "Política de privacidad para el widget de Apple Watch y la aplicación web GlyphClock.",
+  "description": "Política de privacidad de las apps de GlyphClock para iPhone, iPad y Apple Watch, sus widgets y la aplicación web.",
   "heading": "Política de privacidad",
-  "updated": "Última actualización: 9 de marzo de 2026",
+  "updated": "Última actualización: 5 de diciembre de 2026",
   "sections": [
     {
       "heading": "Descripción general",
-      "text": "GlyphClock está construido con la privacidad como principio fundamental. El widget de Apple Watch y la aplicación web GlyphClock no recopilan, almacenan ni transmiten datos personales."
+      "text": "GlyphClock está diseñado con la privacidad como principio fundamental. Las apps de GlyphClock para iPhone, iPad y Apple Watch, sus widgets y complicaciones, y la aplicación web no recopilan ni transmiten ningún dato personal."
     },
     {
       "heading": "Recopilación de datos",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Uso de red",
-      "text": "El widget de Apple Watch funciona completamente sin conexión. No realiza solicitudes de red."
+      "text": "Las apps para iPhone, iPad y Apple Watch, sus widgets y complicaciones funcionan completamente sin conexión y no realizan ninguna solicitud de red."
     },
     {
       "heading": "Almacenamiento de datos",
-      "text": "La aplicación web almacena tu preferencia de tema y selección de idioma localmente en tu navegador mediante localStorage. Estos datos nunca abandonan tu dispositivo."
+      "text": "La app para iPhone y iPad recuerda en tu dispositivo el modo de pantalla que elijas (Día, Oscuro o Noche). La aplicación web almacena localmente en tu navegador mediante localStorage tu ajuste de modo oscuro, el texto de enfoque que escribes y si se muestra el intervalo. Ninguno de estos datos sale nunca de tu dispositivo."
     },
     {
       "heading": "Privacidad de los niños",

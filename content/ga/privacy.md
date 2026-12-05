@@ -1,13 +1,13 @@
 {
   "layout": "privacy",
   "title": "Polasaí Príobháideachta | GlyphClock",
-  "description": "Polasaí príobháideachta don ghiuirléid Apple Watch agus don aip ghréasáin GlyphClock.",
+  "description": "Polasaí príobháideachta d'aipeanna GlyphClock do iPhone, iPad agus Apple Watch, a ngiuirléidí agus an aip ghréasáin.",
   "heading": "Polasaí Príobháideachta",
-  "updated": "Nuashonraithe go deireanach: 9 Márta 2026",
+  "updated": "Nuashonraithe go deireanach: 5 Nollaig 2026",
   "sections": [
     {
       "heading": "Forbhreathnú",
-      "text": "Tógadh GlyphClock le príobháideachas mar bhunphrionsabal. Ní bhailíonn, ní stórálann agus ní tharchuireann giuirléid Apple Watch agus aip ghréasáin GlyphClock aon sonraí pearsanta."
+      "text": "Tógadh GlyphClock agus príobháideachas mar bhunphrionsabal aige. Ní bhailíonn ná ní tharchuireann aipeanna GlyphClock do iPhone, iPad agus Apple Watch, a ngiuirléidí, ná an aip ghréasáin aon sonraí pearsanta."
     },
     {
       "heading": "Bailiú Sonraí",
@@ -19,11 +19,11 @@
     },
     {
       "heading": "Úsáid Líonra",
-      "text": "Oibríonn giuirléid Apple Watch go hiomlán as líne. Ní dhéanann sé aon iarratais líonra."
+      "text": "Oibríonn na haipeanna do iPhone, iPad agus Apple Watch agus a ngiuirléidí go hiomlán as líne agus ní dhéanann siad aon iarratas líonra."
     },
     {
       "heading": "Stóráil Sonraí",
-      "text": "Stórálann an aip ghréasáin do rogha téama agus rogha teanga go háitiúil i do bhrabhsálaí ag úsáid localStorage. Ní fhágann na sonraí seo do ghléas riamh."
+      "text": "Coinníonn an aip do iPhone agus iPad cuimhne ar an mód taispeána a roghnaigh tú (Lá, Dorcha nó Oíche) ar do ghléas. Stórálann an aip ghréasáin do shocrú mód dorcha, an téacs fócais a chlóscríobhann tú, agus cé acu an dtaispeántar an t-eatramh nó nach dtaispeántar, go háitiúil i do bhrabhsálaí ag úsáid localStorage. Ní fhágann aon chuid de na sonraí seo do ghléas riamh."
     },
     {
       "heading": "Príobháideachas Leanaí",
