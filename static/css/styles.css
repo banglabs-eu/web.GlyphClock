@@ -20,6 +20,53 @@ h2 {
   cursor: pointer;
 }
 
+/* Arrows beside the clock: step ahead (up to one cycle) to plan a focus.
+   Shown on hover, and kept while browsing ahead. */
+.clock-stage {
+  position: relative;
+}
+
+.browse-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #aaa;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.2s;
+}
+
+.browse-prev { left: 0; }
+.browse-next { right: 0; }
+
+.about-clock:hover .browse-btn,
+.about-clock.is-browsing .browse-btn,
+.browse-btn:focus-visible {
+  opacity: 1;
+}
+
+.browse-btn:hover { color: #333; }
+.dark .browse-btn { color: #666; }
+.dark .browse-btn:hover { color: #e0e0e0; }
+
+/* Touch screens have no hover: keep the arrows faintly visible */
+@media (hover: none) {
+  .browse-btn { opacity: 0.5; }
+}
+
+.browse-btn:disabled,
+body.clock-only .browse-btn {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
 /* Current half-hour interval, toggled by tapping the clock */
 .interval-readout {
   text-align: center;
@@ -357,7 +404,8 @@ body.clock-only {
 }
 
 /* Theme toggle */
-.theme-toggle {
+.theme-toggle,
+.fullscreen-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -371,17 +419,20 @@ body.clock-only {
   transition: border-color 0.2s, color 0.2s;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.fullscreen-toggle:hover {
   border-color: rgba(100, 100, 100, 0.6);
   color: #222;
 }
 
-.dark .theme-toggle {
+.dark .theme-toggle,
+.dark .fullscreen-toggle {
   border-color: rgba(100, 100, 140, 0.4);
   color: #999;
 }
 
-.dark .theme-toggle:hover {
+.dark .theme-toggle:hover,
+.dark .fullscreen-toggle:hover {
   border-color: rgba(120, 120, 160, 0.6);
   color: #e0e0e0;
 }

@@ -11,6 +11,77 @@
     var lastGlyph = null;
     var firstRender = true;
 
+    // Browsing ahead to plan a focus. Phases are counted from the epoch
+    // (30 min each, so phase % 48 is the phase of the UTC day). viewAbs is the
+    // phase being looked at, or null when showing the live time. You can go
+    // ahead at most one cycle (47 phases), never round to the same time again.
+    var PHASE_MS = 30 * 60000;
+    var viewAbs = null;
+    var refreshFocus = function () {};
+
+    function nowAbs() { return Math.floor(Date.now() / PHASE_MS); }
+    function viewedAbs() { return viewAbs === null ? nowAbs() : viewAbs; }
+
+    // Focus storage: 'glyphclock-focus' is the focus for now;
+    // 'glyphclock-plan' maps a future absolute phase to the focus planned for it.
+    function loadPlan() {
+        try { return JSON.parse(localStorage.getItem('glyphclock-plan')) || {}; } catch (e) { return {}; }
+    }
+    function savePlan(plan) {
+        try {
+            if (Object.keys(plan).length) localStorage.setItem('glyphclock-plan', JSON.stringify(plan));
+            else localStorage.removeItem('glyphclock-plan');
+        } catch (e) {}
+    }
+    function getCurrentFocus() {
+        try { return localStorage.getItem('glyphclock-focus') || ''; } catch (e) { return ''; }
+    }
+    function setCurrentFocus(val) {
+        try {
+            if (val) localStorage.setItem('glyphclock-focus', val);
+            else localStorage.removeItem('glyphclock-focus');
+        } catch (e) {}
+    }
+    function getFocusFor(abs) {
+        if (abs <= nowAbs()) return getCurrentFocus();
+        return loadPlan()[abs] || '';
+    }
+    function setFocusFor(abs, val) {
+        if (abs <= nowAbs()) { setCurrentFocus(val); return; }
+        var plan = loadPlan();
+        if (val) plan[abs] = val; else delete plan[abs];
+        savePlan(plan);
+    }
+    // When a planned phase arrives, its focus becomes the current focus.
+    // Entries whose time has passed are dropped; if several passed while the
+    // page was closed, the latest one wins.
+    function promotePlanned() {
+        var plan = loadPlan(), now = nowAbs(), latest = -1, latestText = '', changed = false;
+        for (var k in plan) {
+            var a = parseInt(k, 10);
+            if (!(a > now)) {
+                if (a > latest) { latest = a; latestText = plan[k]; }
+                delete plan[k];
+                changed = true;
+            }
+        }
+        if (!changed) return;
+        if (latest >= 0) setCurrentFocus(latestText);
+        savePlan(plan);
+    }
+
+    // A browsed phase as a local time range, with the weekday when it is not today.
+    function absRangeText(abs) {
+        var start = new Date(abs * PHASE_MS);
+        var end = new Date(start.getTime() + PHASE_MS);
+        var opts = { hour: 'numeric', minute: '2-digit' };
+        var day = start.toDateString() !== new Date().toDateString()
+            ? start.toLocaleDateString([], { weekday: 'short' }) + ' ' : '';
+        var tz = shortTimeZone(start);
+        return day + start.toLocaleTimeString([], opts) + '–' + end.toLocaleTimeString([], opts) +
+            (tz ? ' ' + tz : '');
+    }
+
     // Preload every glyph SVG so swapping <img src> is instant and never
     // races the entrance animation (was causing the icon to pop in mid-transition).
     for (var p = 0; p < SYMBOL_SVGS.length; p++) {
@@ -80,7 +151,7 @@
     function toggleInterval() {
         var next = !intervalShown();
         try { localStorage.setItem('glyphclock-interval', next); } catch (e) {}
-        renderPhase(testMode ? testPhase : getPhaseFromTime());
+        renderPhase(testMode ? testPhase : viewedAbs() % TOTAL_PHASES);
     }
 
     // The decorative 16-glyph strip: show each block's local time range beneath
@@ -128,11 +199,13 @@
     function renderPhase(phase) {
         var info = getDisplayForPhase(phase);
         var block = Math.floor(phase / 3);
-        updateFavicon(block);
+        var browsing = !testMode && viewAbs !== null;
+        // The tab icon keeps showing the real time while browsing ahead.
+        updateFavicon(browsing ? Math.floor((nowAbs() % TOTAL_PHASES) / 3) : block);
         var readout = document.getElementById('intervalReadout');
         if (readout) {
-            readout.textContent = intervalRangeText(phase);
-            readout.hidden = !intervalShown();
+            readout.textContent = browsing ? absRangeText(viewAbs) : intervalRangeText(phase);
+            readout.hidden = !(browsing || intervalShown());
         }
         renderGlyphStrip();
         var el = document.getElementById('currentTime');
@@ -174,12 +247,41 @@
     }
 
     function updateValues() {
+        promotePlanned();
+        if (viewAbs !== null && viewAbs <= nowAbs()) viewAbs = null;
+        refreshFocus();
+        updateBrowseUi();
         if (testMode) return;
-        renderPhase(getPhaseFromTime());
+        renderPhase(viewedAbs() % TOTAL_PHASES);
+    }
+
+    function updateBrowseUi() {
+        var prev = document.getElementById('browsePrev');
+        var next = document.getElementById('browseNext');
+        var clock = document.querySelector('.about-clock');
+        if (prev) prev.disabled = testMode || viewAbs === null;
+        if (next) next.disabled = testMode || viewedAbs() >= nowAbs() + TOTAL_PHASES - 1;
+        if (clock) clock.classList.toggle('is-browsing', !testMode && viewAbs !== null);
+    }
+
+    function browse(delta) {
+        if (testMode) return;
+        if (viewAbs !== null && viewAbs <= nowAbs()) viewAbs = null;
+        var now = nowAbs();
+        var target = Math.max(now, Math.min(now + TOTAL_PHASES - 1, viewedAbs() + delta));
+        viewAbs = target === now ? null : target;
+        renderPhase(target % TOTAL_PHASES);
+        refreshFocus();
+        updateBrowseUi();
     }
 
     function startTime() {
         updateValues();
+        // Timers stall in a background tab or a sleeping laptop: catch up
+        // (glyph, and any planned focus that has come due) on return.
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) updateValues();
+        });
         var now = new Date();
         var secsIntoBlock = (now.getUTCMinutes() % 30) * 60 + now.getUTCSeconds();
         var msUntilNext = (30 * 60 - secsIntoBlock) * 1000;
@@ -200,6 +302,8 @@
 
     function enterTestMode() {
         testMode = true;
+        viewAbs = null;
+        updateBrowseUi();
         testPhase = getPhaseFromTime();
         renderPhase(testPhase);
         updateTestInfo();
@@ -211,7 +315,7 @@
         testMode = false;
         var controls = document.getElementById('testControls');
         if (controls) controls.style.display = 'none';
-        updateValues();
+        updateValues(); // also re-enables the browse arrows
     }
 
     function testNavigate(delta) {
@@ -296,35 +400,75 @@
     }
     hideTimer = setTimeout(hideNav, 7000);
 
-    // Fade to clock-only after 23s, restore on interaction
-    var fadeTimer;
-    var hasContentLayer = !!document.querySelector('.content-layer');
+    // Full screen: the button in the nav shows the clock alone (clock-only)
+    // and asks the browser for full screen where it can (iPhone Safari can't,
+    // so there it is clock-only alone). Esc, or a tap/click, brings the page back.
+    function fsElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
     function fadeToClockOnly() {
         document.body.classList.add('clock-only');
         hideNav();
     }
-    function handleActivity() {
-        if (document.body.classList.contains('clock-only')) {
-            document.body.classList.remove('clock-only');
+    function exitClockOnly() {
+        if (!document.body.classList.contains('clock-only')) return;
+        document.body.classList.remove('clock-only');
+        if (fsElement()) {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) { try { var r = exit.call(document); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
         }
+    }
+    function enterFullscreen() {
+        fadeToClockOnly();
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req) { try { var r = req.call(root); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    }
+    function onFullscreenChange() {
+        if (!fsElement()) exitClockOnly();
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+    var fsBtn = document.getElementById('fullscreenToggle');
+    if (fsBtn) {
+        fsBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (document.body.classList.contains('clock-only')) exitClockOnly();
+            else enterFullscreen();
+        });
+    }
+
+    document.addEventListener('click', function () {
+        exitClockOnly();
         showNav();
-        if (hasContentLayer) {
-            clearTimeout(fadeTimer);
-            fadeTimer = setTimeout(fadeToClockOnly, 23000);
-        }
-    }
-    if (hasContentLayer) {
-        fadeTimer = setTimeout(fadeToClockOnly, 23000);
-    }
-    document.addEventListener('click', handleActivity);
-    document.addEventListener('touchstart', handleActivity);
+    });
+    document.addEventListener('touchstart', showNav);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') exitClockOnly();
+    });
+
+    // Arrows beside the clock (and the arrow keys) step ahead to plan a focus.
+    var browsePrev = document.getElementById('browsePrev');
+    var browseNext = document.getElementById('browseNext');
+    if (browsePrev) browsePrev.addEventListener('click', function () { browse(-1); });
+    if (browseNext) browseNext.addEventListener('click', function () { browse(1); });
+    document.addEventListener('keydown', function (e) {
+        if (testMode || !browseNext) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (document.body.classList.contains('clock-only')) return;
+        if (e.key === 'ArrowLeft') { browse(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { browse(1); e.preventDefault(); }
+        if (e.key === 'Escape' && viewAbs !== null) { browse(-TOTAL_PHASES); }
+    });
 
     // Tap the clock to toggle the current half-hour interval (viewer's time zone).
     var clockEl = document.getElementById('currentTime');
     if (clockEl) {
         clockEl.addEventListener('click', function () {
-            // In clock-only mode the first tap only wakes the page (handleActivity);
-            // toggle the readout only once the rest of the page is already visible.
+            // In clock-only mode a tap only brings the page back (document click
+            // handler); toggle the readout only once the rest of the page shows.
             if (document.body.classList.contains('clock-only')) return;
             toggleInterval();
         });
@@ -387,17 +531,18 @@
             focusHint.style.display = 'none';
         }
 
-        function loadFocus() {
-            var saved = '';
-            try { saved = localStorage.getItem('glyphclock-focus') || ''; } catch (e) {}
-            if (saved) {
-                focusText.textContent = saved;
-                focusAdd.style.display = 'none';
-                focusDisplay.style.display = '';
-            }
-        }
+        // Show the focus for the phase being viewed: the current focus, or the
+        // one planned for a phase ahead. Leaves an open editor alone.
+        refreshFocus = function () {
+            if (focusInput.style.display !== 'none') return;
+            promotePlanned();
+            var saved = getFocusFor(viewedAbs());
+            focusText.textContent = saved;
+            focusAdd.style.display = saved ? 'none' : '';
+            focusDisplay.style.display = saved ? '' : 'none';
+        };
 
-        loadFocus();
+        refreshFocus();
 
         focusAdd.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -425,11 +570,13 @@
                 hideFocusHint();
                 if (val) {
                     focusText.textContent = val;
-                    try { localStorage.setItem('glyphclock-focus', val); } catch (err) {}
+                    setFocusFor(viewedAbs(), val);
                     focusInput.style.display = 'none';
                     focusInput.value = '';
                     focusDisplay.style.display = '';
-                    fadeToClockOnly();
+                    // Setting the focus for now goes straight to the clock
+                    // alone; planning one ahead stays on the page.
+                    if (viewAbs === null) fadeToClockOnly();
                 } else {
                     focusInput.style.display = 'none';
                     focusAdd.style.display = '';
@@ -455,7 +602,7 @@
                 hideFocusHint();
                 if (val) {
                     focusText.textContent = val;
-                    try { localStorage.setItem('glyphclock-focus', val); } catch (err) {}
+                    setFocusFor(viewedAbs(), val);
                     focusInput.value = '';
                     focusInput.style.display = 'none';
                     focusDisplay.style.display = '';
@@ -475,7 +622,7 @@
             focusText.textContent = '';
             focusDisplay.style.display = 'none';
             focusAdd.style.display = '';
-            try { localStorage.removeItem('glyphclock-focus'); } catch (err) {}
+            setFocusFor(viewedAbs(), '');
         });
     });
 })();

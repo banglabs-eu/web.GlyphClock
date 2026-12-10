@@ -1,6 +1,10 @@
 {{ define "main" }}
 <div class="about-clock">
-  <h2 id="currentTime" title="{{ .Params.interval_hint | default "Tap to show the current half-hour" }}"></h2>
+  <div class="clock-stage">
+    <button class="browse-btn browse-prev" id="browsePrev" aria-label="Earlier" title="Earlier" disabled>&#8249;</button>
+    <h2 id="currentTime" title="{{ .Params.interval_hint | default "Tap to show the current half-hour" }}"></h2>
+    <button class="browse-btn browse-next" id="browseNext" aria-label="Later: plan a focus ahead" title="Later: plan a focus ahead">&#8250;</button>
+  </div>
   <div id="intervalReadout" class="interval-readout" aria-live="polite" hidden></div>
   <div id="testControls" class="test-controls" style="display:none">
     <button id="testPrev" class="test-btn">◀</button>

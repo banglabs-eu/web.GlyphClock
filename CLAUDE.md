@@ -113,12 +113,29 @@ prevent flash.
 hardcoded on 404) — used only for the citation-linkifier and any future
 page-specific JS, not for translation (translation is now build-time).
 
-**Clock-only mode**: after 23s of inactivity, non-clock elements in `.about`
-fade out via the `.clock-only` class (fades out fully, then collapses layout;
-reverses on the way back in — see the sequenced `transition` rules in
-`styles.css`). Mouse/touch/scroll restores them and resets the timer.
-Submitting a focus text via Enter jumps straight into clock-only mode instead
-of waiting out the timer.
+**Clock-only mode / full screen**: there is no inactivity fade any more (the
+23s timer was removed 2026-12-10). The full-screen button in the nav
+(`#fullscreenToggle`, home page only via `.IsHome` in `nav.html`) adds
+`.clock-only` to `<body>`, which fades out every non-clock element in `.about`
+(fades out fully, then collapses layout; reverses on the way back in — see the
+sequenced `transition` rules in `styles.css`), and requests browser full screen
+where the Fullscreen API exists (iPhone Safari has none, so there it's
+clock-only alone). A click/tap anywhere, Esc, or leaving browser full screen
+(`fullscreenchange`) restores the page. Submitting a focus for *now* via Enter
+still jumps straight into clock-only mode.
+
+**Planning a focus ahead**: arrows beside the clock (`#browsePrev`/`#browseNext`,
+shown on hover, faint on touch screens; ←/→ keys, Esc back to now) step through
+phases from now up to 47 ahead — one cycle, never round to the same glyph time
+again. Phases are counted from the epoch (`Math.floor(Date.now() / 1800000)`,
+so `% 48` is the phase of the UTC day); `viewAbs` is the one browsed, `null`
+when live. While browsing, the readout shows that phase's local range (with the
+weekday if not today) and the focus area shows/edits the focus planned for it.
+Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
+`{absPhase: text}`. `promotePlanned()` (on every tick, render and
+`visibilitychange`) moves a plan whose time has come into `glyphclock-focus`
+and drops past entries — a planned focus then stays until replaced, it does not
+revert after its half hour.
 
 **Half-hour interval readout**: tapping the clock (`#currentTime`), the glyph
 strip (`.about-glyphs`), or the embed widget toggles one shared
