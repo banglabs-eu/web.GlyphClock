@@ -81,6 +81,9 @@ h2 {
 .dark .clock-play { color: #999; border-color: rgba(100, 100, 140, 0.4); }
 .dark .clock-play:hover { color: #e0e0e0; border-color: rgba(120, 120, 160, 0.6); }
 body.clock-only .clock-play { visibility: hidden; }
+/* The clock alone (play / full screen) shows just the glyph and the focus:
+   no time range, even when the half-hour readout is switched on. */
+body.clock-only .interval-readout { display: none; }
 
 @media (hover: none) {
   .clock-play { opacity: 0.6; }

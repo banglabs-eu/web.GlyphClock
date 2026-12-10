@@ -152,6 +152,8 @@ revert after its half hour.
 faintly on touch screens): back to the current time (`browse(-TOTAL_PHASES)`,
 leaves test mode) and clock-only, without requesting browser full screen.
 Stops propagation so the document click handler doesn't undo clock-only.
+Clock-only (play or full screen) also hides `#intervalReadout`, whatever
+`glyphclock-interval` says: only the glyph and the focus text show.
 
 **Intro carousel on load**: `playCarousel()` (home page only) adds `.intro`
 to `.about-clock`, which hides the clock, readout, focus, play button and
