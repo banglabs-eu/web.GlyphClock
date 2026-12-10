@@ -8,5 +8,6 @@
   "planners_link": "<a href=\"planners.html\">無料の印刷用プランナー</a>",
   "footer": "<a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a> が作成しました。 &middot; サポート: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; 絵文字: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ 現在のフォーカスを追加",
+  "focus_add_future": "+ 今後のフォーカスを追加",
   "focus_placeholder": "何に集中していますか？"
 }

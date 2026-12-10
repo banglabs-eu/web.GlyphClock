@@ -131,7 +131,9 @@ phases from now up to 47 ahead — one cycle, never round to the same glyph time
 again. Phases are counted from the epoch (`Math.floor(Date.now() / 1800000)`,
 so `% 48` is the phase of the UTC day); `viewAbs` is the one browsed, `null`
 when live. While browsing, the readout shows that phase's local range (with the
-weekday if not today) and the focus area shows/edits the focus planned for it.
+weekday if not today) and the focus area shows/edits the focus planned for it;
+its add button swaps `focus_add` ("add current focus") for `focus_add_future`
+("add future focus", in every language's `_index.md`) via `data-label-*`.
 Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
 `{absPhase: text}`. `promotePlanned()` (on every tick, render and
 `visibilitychange`) moves a plan whose time has come into `glyphclock-focus`

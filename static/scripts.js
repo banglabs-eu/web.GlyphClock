@@ -609,6 +609,9 @@
             if (focusInput.style.display !== 'none') return;
             promotePlanned();
             var saved = getFocusFor(viewedAbs());
+            // "add current focus" for now, "add future focus" when looking ahead
+            var label = focusAdd.getAttribute(viewAbs === null ? 'data-label-now' : 'data-label-future');
+            if (label) focusAdd.textContent = label;
             focusText.textContent = saved;
             focusAdd.style.display = saved ? 'none' : '';
             focusDisplay.style.display = saved ? '' : 'none';

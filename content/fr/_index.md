@@ -8,5 +8,6 @@
   "planners_link": "<a href=\"planners.html\">Agendas imprimables gratuits</a>",
   "footer": "Créé par <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Assistance: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ ajouter le focus actuel",
+  "focus_add_future": "+ ajouter un focus futur",
   "focus_placeholder": "Sur quoi vous concentrez-vous ?"
 }

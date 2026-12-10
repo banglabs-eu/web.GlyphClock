@@ -8,5 +8,6 @@
   "planners_link": "<a href=\"planners.html\">Planificadores imprimibles gratuitos</a>",
   "footer": "Creado por <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Soporte: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ añadir enfoque actual",
+  "focus_add_future": "+ añadir enfoque futuro",
   "focus_placeholder": "¿En qué te enfocas?"
 }

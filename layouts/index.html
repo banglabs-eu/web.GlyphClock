@@ -12,7 +12,7 @@
     <button id="testNext" class="test-btn">▶</button>
   </div>
   <div class="focus-area">
-    <button class="focus-add" id="focusAdd">{{ .Params.focus_add }}</button>
+    <button class="focus-add" id="focusAdd" data-label-now="{{ .Params.focus_add }}" data-label-future="{{ .Params.focus_add_future | default .Params.focus_add }}">{{ .Params.focus_add }}</button>
     <div class="focus-display" id="focusDisplay" style="display:none">
       <span class="focus-text" id="focusText"></span>
       <button class="focus-clear" id="focusClear">&times;</button>

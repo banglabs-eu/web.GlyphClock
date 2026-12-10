@@ -8,5 +8,6 @@
   "planners_link": "<a href=\"planners.html\">Bezplatné tiskové plánovače</a>",
   "footer": "Vytvořil <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Podpora: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ přidat aktuální zaměření",
+  "focus_add_future": "+ přidat budoucí zaměření",
   "focus_placeholder": "Na co se zaměřujete?"
 }

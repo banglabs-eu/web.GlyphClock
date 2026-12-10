@@ -8,5 +8,6 @@
   "planners_link": "<a href=\"planners.html\">Bezmaksas izdrukājami plānotāji</a>",
   "footer": "Izveidoja <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Atbalsts: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ pievienot pašreizējo fokusu",
+  "focus_add_future": "+ pievienot nākotnes fokusu",
   "focus_placeholder": "Uz ko jūs koncentrējaties?"
 }
