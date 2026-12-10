@@ -41,6 +41,7 @@
             if (val) localStorage.setItem('glyphclock-focus', val);
             else localStorage.removeItem('glyphclock-focus');
         } catch (e) {}
+        renderTimeline();
     }
     function getFocusFor(abs) {
         if (abs <= nowAbs()) return getCurrentFocus();
@@ -51,6 +52,7 @@
         var plan = loadPlan();
         if (val) plan[abs] = val; else delete plan[abs];
         savePlan(plan);
+        renderTimeline();
     }
     // When a planned phase arrives, its focus becomes the current focus.
     // Entries whose time has passed are dropped; if several passed while the
@@ -71,9 +73,9 @@
     }
 
     // A browsed phase as a local time range, with the weekday when it is not today.
-    function absRangeText(abs) {
+    function absRangeText(abs, phases) {
         var start = new Date(abs * PHASE_MS);
-        var end = new Date(start.getTime() + PHASE_MS);
+        var end = new Date(start.getTime() + (phases || 1) * PHASE_MS);
         var opts = { hour: 'numeric', minute: '2-digit' };
         var day = start.toDateString() !== new Date().toDateString()
             ? start.toLocaleDateString([], { weekday: 'short' }) + ' ' : '';
@@ -223,6 +225,7 @@
 
     function updateValues() {
         promotePlanned();
+        renderTimeline();
         if (viewAbs !== null && viewAbs <= nowAbs()) viewAbs = null;
         refreshFocus();
         updateBrowseUi();
@@ -248,6 +251,102 @@
         renderPhase(target % TOTAL_PHASES);
         refreshFocus();
         updateBrowseUi();
+    }
+
+    // The coming day below the clock: the current glyph and the 15 after it,
+    // one cycle, each with its time range and the focus set or planned for
+    // each of its half-hours. Scrolling gives the glyphs a gentle parallax.
+    // Tap a half-hour to bring the clock to it.
+    var timelineRows = [];
+    function renderTimeline() {
+        var list = document.getElementById('dayTimeline');
+        if (!list) return;
+        var now = nowAbs();
+        var first = now - (now % TOTAL_PHASES) % 3; // start of the current block
+        var plan = loadPlan();
+        var current = getCurrentFocus();
+        list.textContent = '';
+        timelineRows = [];
+        for (var k = 0; k < 16; k++) {
+            var start = first + k * 3;
+            var block = Math.floor((start % TOTAL_PHASES) / 3);
+            var li = document.createElement('li');
+            li.className = 'day-row' + (k === 0 ? ' day-row--now' : '');
+            var glyph = document.createElement('img');
+            glyph.className = 'day-row__glyph';
+            glyph.src = '/emoji/' + SYMBOL_SVGS[block] + '.svg';
+            glyph.alt = capitalize(ENTRANCE_NAMES[block]);
+            glyph.draggable = false;
+            var body = document.createElement('div');
+            body.className = 'day-row__body';
+            var range = document.createElement('div');
+            range.className = 'day-row__range';
+            range.textContent = absRangeText(start, 3);
+            body.appendChild(range);
+            for (var n = 0; n < 3; n++) {
+                var abs = start + n;
+                if (abs < now) continue; // already over
+                var text = abs === now ? current : (plan[abs] || '');
+                var line = document.createElement('button');
+                line.type = 'button';
+                line.className = 'day-row__phase' + (text ? '' : ' day-row__phase--empty') +
+                    (abs === now ? ' day-row__phase--now' : '');
+                line.setAttribute('data-abs', abs);
+                var dots = document.createElement('span');
+                dots.className = 'day-row__dots';
+                dots.textContent = ['·', '··', '···'][n];
+                line.appendChild(dots);
+                var t = document.createElement('span');
+                t.className = 'day-row__text';
+                t.textContent = text || '+';
+                line.appendChild(t);
+                line.title = absRangeText(abs);
+                body.appendChild(line);
+            }
+            li.appendChild(glyph);
+            li.appendChild(body);
+            list.appendChild(li);
+            timelineRows.push({ row: li, glyph: glyph });
+        }
+        updateParallax();
+    }
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var parallaxQueued = false;
+    function updateParallax() {
+        parallaxQueued = false;
+        if (reduceMotion) return;
+        var h = window.innerHeight;
+        for (var i = 0; i < timelineRows.length; i++) {
+            var r = timelineRows[i].row.getBoundingClientRect();
+            if (r.bottom < -100 || r.top > h + 100) continue;
+            // -1 at the top of the screen, 0 in the middle, 1 at the bottom
+            var d = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - h / 2) / (h / 2)));
+            timelineRows[i].glyph.style.transform =
+                'translateY(' + (d * -18).toFixed(1) + 'px) scale(' + (1.1 - Math.abs(d) * 0.25).toFixed(3) + ')';
+            timelineRows[i].row.style.opacity = (1 - Math.min(1, Math.abs(d)) * 0.45).toFixed(3);
+        }
+    }
+    window.addEventListener('scroll', function () {
+        if (!parallaxQueued) { parallaxQueued = true; requestAnimationFrame(updateParallax); }
+    }, { passive: true });
+    window.addEventListener('resize', updateParallax);
+
+    function goToPhase(abs) {
+        if (testMode) exitTestMode();
+        var now = nowAbs();
+        viewAbs = abs > now ? abs : null;
+        renderPhase(viewedAbs() % TOTAL_PHASES);
+        refreshFocus();
+        updateBrowseUi();
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    var dayTimeline = document.getElementById('dayTimeline');
+    if (dayTimeline) {
+        dayTimeline.addEventListener('click', function (e) {
+            var line = e.target.closest('.day-row__phase');
+            if (line) goToPhase(parseInt(line.getAttribute('data-abs'), 10));
+        });
     }
 
     function startTime() {

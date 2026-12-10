@@ -174,6 +174,18 @@ flip-card rolodex, then a bottom-of-screen carousel, then this — the owner
 wanted the carousel under the clock, ending in the clock itself. The iOS app
 gets the same (Snippets task 1503).
 
+**The coming day** (`#dayTimeline`, an `<ol>` between the clock and the
+About heading; `renderTimeline()`): the current glyph and the 15 after it —
+one cycle, so every half-hour listed is within the 47-phase browse limit —
+each with its local block range and one line per half-hour (`·`, `··`, `···`)
+showing the current focus or the planned one; past half-hours of the current
+block are left out. Re-rendered from `setCurrentFocus`/`setFocusFor` and every
+tick. Tapping a half-hour calls `goToPhase()`: the clock browses to it and the
+page scrolls to the top. Parallax: on scroll (rAF-throttled) each row's glyph
+shifts and scales, and the row fades, by its distance from the middle of the
+screen; off under `prefers-reduced-motion`. `.about > .day-timeline` overrides
+the 500px child clip with 4000px. It also teaches the glyph order.
+
 **`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
 clock-only collapse). Anything that moves outside its own box — like the
 extension buttons' 1px hover lift — gets cut; `.extension-links` has 4px of

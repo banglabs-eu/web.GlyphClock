@@ -999,3 +999,107 @@ body.clock-only .focus-clear {
   transform-origin: 0 0;
   transition: opacity 0.3s ease;
 }
+
+/* The coming day below the clock (scripts.js renderTimeline): one row per
+   glyph for the next cycle, with the focus for each half-hour. The glyphs'
+   parallax is set from scripts.js as the page scrolls. */
+.about > .day-timeline {
+  max-height: 4000px; /* .about's children clip at 500px for the clock-only collapse */
+}
+
+.day-timeline {
+  list-style: none;
+  margin: 1rem 0 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(150, 150, 150, 0.2);
+  border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  will-change: opacity;
+}
+
+.day-row__glyph {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  will-change: transform;
+}
+
+.day-row__body {
+  flex: 1;
+  min-width: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.day-row__range {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #888;
+  margin-bottom: 0.35rem;
+}
+
+.day-row--now .day-row__range {
+  color: #444;
+  font-weight: 600;
+}
+
+.day-row__phase {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.2rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.day-row__dots {
+  flex: 0 0 1.6rem;
+  color: #aaa;
+  letter-spacing: 0.05em;
+}
+
+.day-row__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-row__phase--empty .day-row__text {
+  color: #bbb;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.day-row__phase--empty:hover .day-row__text,
+.day-row__phase--empty:focus-visible .day-row__text {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .day-row__phase--empty .day-row__text { opacity: 0.6; }
+}
+
+.day-row__phase:hover .day-row__text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.day-row__phase--now .day-row__text {
+  font-weight: 600;
+}
+
+.dark .day-row__range { color: #888; }
+.dark .day-row--now .day-row__range { color: #ccc; }
+.dark .day-row__dots { color: #666; }
+.dark .day-row__phase--empty .day-row__text { color: #555; }
