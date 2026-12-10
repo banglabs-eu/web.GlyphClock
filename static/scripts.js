@@ -504,6 +504,59 @@
 
     startTime();
 
+    // Rolodex: when the page opens, a card at the bottom flips through all
+    // 16 glyphs, slowing down, ends on the current one and fades away.
+    // Replays when the page is reopened from the back/forward cache too.
+    function playRolodex() {
+        if (!document.getElementById('currentTime')) return; // home page only
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var old = document.querySelector('.rolodex');
+        if (old) old.parentNode.removeChild(old);
+        var wrap = document.createElement('div');
+        wrap.className = 'rolodex';
+        wrap.setAttribute('aria-hidden', 'true');
+        var card = document.createElement('div');
+        card.className = 'rolodex-card';
+        var img = document.createElement('img');
+        img.alt = '';
+        img.draggable = false;
+        card.appendChild(img);
+        wrap.appendChild(card);
+        document.body.appendChild(wrap);
+        if (!card.animate) { wrap.parentNode.removeChild(wrap); return; }
+
+        var last = Math.floor((nowAbs() % TOTAL_PHASES) / 3);
+        var flips = 15, i = 0;
+        function show(k) { img.src = '/emoji/' + SYMBOL_SVGS[(last + 1 + k) % 16] + '.svg'; }
+        function remove() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+        function finish() {
+            wrap.animate([
+                { opacity: 1, transform: 'translateX(-50%)' },
+                { opacity: 0, transform: 'translateX(-50%) translateY(12px)' }
+            ], { duration: 400, easing: 'ease-in', fill: 'forwards' }).onfinish = remove;
+        }
+        function flip() {
+            if (i >= flips) { setTimeout(finish, 500); return; }
+            var t = i / (flips - 1);
+            var d = 50 + t * t * 140; // quick at first, slowing to a stop
+            card.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }],
+                { duration: d / 2, easing: 'ease-in' }).onfinish = function () {
+                i++;
+                show(i);
+                card.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }],
+                    { duration: d / 2, easing: 'ease-out' }).onfinish = flip;
+            };
+        }
+        show(0);
+        wrap.animate([
+            { opacity: 0, transform: 'translateX(-50%) translateY(12px)' },
+            { opacity: 1, transform: 'translateX(-50%)' }
+        ], { duration: 250, easing: 'ease-out', fill: 'forwards' });
+        setTimeout(flip, 250);
+    }
+    playRolodex();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) playRolodex(); });
+
     document.addEventListener('DOMContentLoaded', function () {
 
         var toggle = document.getElementById('testModeToggle');

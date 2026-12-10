@@ -138,6 +138,18 @@ Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
 and drops past entries — a planned focus then stays until replaced, it does not
 revert after its half hour.
 
+**Rolodex on load**: `playRolodex()` (home page only) puts a card at the
+bottom (`.rolodex`, fixed) that flips through all 16 glyphs via the Web
+Animations API, slowing down, ending on the current block, then fades and is
+removed (~2 s). Replays on a back/forward-cache restore (`pageshow` persisted),
+not on tab switches. Skipped under `prefers-reduced-motion`. The iOS app gets
+the same effect (Snippets task 1503).
+
+**`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
+clock-only collapse). Anything that moves outside its own box — like the
+extension buttons' 1px hover lift — gets cut; `.extension-links` has 4px of
+padding for that reason.
+
 **Half-hour interval readout**: tapping the clock (`#currentTime`), the glyph
 strip (`.about-glyphs`), or the embed widget toggles one shared
 `localStorage` flag (`glyphclock-interval`, off by default). When on:
