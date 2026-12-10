@@ -5,6 +5,7 @@
     <h2 id="currentTime" title="{{ .Params.interval_hint | default "Tap to show the current half-hour" }}"></h2>
     <button class="browse-btn browse-next" id="browseNext" aria-label="Later: plan a focus ahead" title="Later: plan a focus ahead">&#8250;</button>
   </div>
+  <button class="clock-play" id="clockPlay" aria-label="Back to now, clock only" title="Back to now, clock only"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>
   <div id="intervalReadout" class="interval-readout" aria-live="polite" hidden></div>
   <div id="testControls" class="test-controls" style="display:none">
     <button id="testPrev" class="test-btn">◀</button>

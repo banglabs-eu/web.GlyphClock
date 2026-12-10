@@ -453,6 +453,17 @@
     var browseNext = document.getElementById('browseNext');
     if (browsePrev) browsePrev.addEventListener('click', function () { browse(-1); });
     if (browseNext) browseNext.addEventListener('click', function () { browse(1); });
+    // Play: back to the current time, and the clock alone (no browser full screen).
+    var clockPlay = document.getElementById('clockPlay');
+    if (clockPlay) {
+        clockPlay.addEventListener('click', function (e) {
+            e.stopPropagation(); // the document click handler would undo clock-only
+            if (testMode) exitTestMode();
+            if (viewAbs !== null) browse(-TOTAL_PHASES);
+            fadeToClockOnly();
+        });
+    }
+
     // On a phone: swipe the clock left for later, right for earlier.
     var clockStage = document.querySelector('.clock-stage');
     if (clockStage) {

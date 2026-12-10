@@ -56,6 +56,36 @@ h2 {
 .dark .browse-btn { color: #666; }
 .dark .browse-btn:hover { color: #e0e0e0; }
 
+/* Play button under the clock: back to now, clock only. Takes its space
+   always (no layout jump), shown with the arrows. */
+.clock-play {
+  display: block;
+  margin: 0.25rem auto 0.75rem;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(150, 150, 150, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.2s, border-color 0.2s;
+}
+
+.clock-play svg { display: block; margin: 0 auto; transform: translateX(1px); }
+.about-clock:hover .clock-play,
+.about-clock.is-browsing .clock-play,
+.clock-play:focus-visible { opacity: 1; }
+.clock-play:hover { color: #222; border-color: rgba(100, 100, 100, 0.6); }
+.dark .clock-play { color: #999; border-color: rgba(100, 100, 140, 0.4); }
+.dark .clock-play:hover { color: #e0e0e0; border-color: rgba(120, 120, 160, 0.6); }
+body.clock-only .clock-play { visibility: hidden; }
+
+@media (hover: none) {
+  .clock-play { opacity: 0.6; }
+}
+
 /* Touch screens: no arrows, swipe the clock instead (scripts.js) */
 @media (hover: none) {
   .browse-btn { display: none; }

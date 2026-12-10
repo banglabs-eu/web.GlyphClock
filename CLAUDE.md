@@ -140,6 +140,11 @@ Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
 and drops past entries — a planned focus then stays until replaced, it does not
 revert after its half hour.
 
+**Play button** (`#clockPlay`, under the clock, shown with the arrows; always
+faintly on touch screens): back to the current time (`browse(-TOTAL_PHASES)`,
+leaves test mode) and clock-only, without requesting browser full screen.
+Stops propagation so the document click handler doesn't undo clock-only.
+
 **Rolodex on load**: `playRolodex()` (home page only) puts a card at the
 bottom (`.rolodex`, fixed) that flips through all 16 glyphs via the Web
 Animations API, slowing down, ending on the current block, then fades and is
