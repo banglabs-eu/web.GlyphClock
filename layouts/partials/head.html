@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ $href }}">
 {{ end }}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css?v={{ now.Unix }}">
 {{ if eq .Kind `home` }}
 <script type="application/ld+json">
 {
@@ -54,5 +54,5 @@
 }
 </script>
 {{ end }}
-<script defer src="/scripts.js"></script>
+<script defer src="/scripts.js?v={{ now.Unix }}"></script>
 <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');if(p==='light'||p==='dark'){localStorage.setItem('darkMode',p==='dark');if(p==='dark')document.documentElement.classList.add('dark');return}var d=localStorage.getItem('darkMode');if(d==='true'||(d===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>

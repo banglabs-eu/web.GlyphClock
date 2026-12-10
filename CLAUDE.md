@@ -44,7 +44,13 @@ to be set to "GitHub Actions"**, not "Deploy from a branch". Custom domain
 `glyphclock.bang-labs.eu` is pinned via `static/CNAME` (copied to `public/CNAME`
 on build, same as any other static asset).
 
-To deploy: `git push origin main`. GitHub Pages no longer auto-builds the repo
+To deploy: `git push origin main`.
+
+GitHub Pages serves everything with `cache-control: max-age=600`, so a
+returning browser could run up to 10 minutes of old CSS/JS against new HTML.
+`styles.css`, `scripts.js` and `why-citations.js` are therefore linked with
+`?v={{ now.Unix }}` (the build time) in `head.html`, `404.html` and `why.html`.
+Not `glyphclock-widget.js`: other sites embed that by its bare URL. GitHub Pages no longer auto-builds the repo
 directly (that only works for plain Jekyll/static content); the Actions
 workflow is now the only build step.
 
