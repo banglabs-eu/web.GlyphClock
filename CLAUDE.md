@@ -57,7 +57,7 @@ content/<lang>/why.md         "Thinking Behind GlyphClock" page content, per lan
 content/<lang>/privacy.md     Privacy policy content, per language
 content/<lang>/planners.md    Printable-planners download page content, per language
 layouts/_default/baseof.html  Shared shell: <head>, .content-layer/.about wrapper, nav, extra_scripts block
-layouts/index.html            Home page template (clock, focus feature, extension badges, glyph strip)
+layouts/index.html            Home page template (clock, play button, focus feature, store/extension badges)
 layouts/_default/why.html     Why page template (selected via front matter `layout: "why"`)
 layouts/_default/privacy.html Privacy page template (front matter `layout: "privacy"`)
 layouts/_default/planners.html Planners page template (front matter `layout: "planners"`) — lists downloadable PDFs from static/planners/
@@ -157,21 +157,21 @@ clock-only collapse). Anything that moves outside its own box — like the
 extension buttons' 1px hover lift — gets cut; `.extension-links` has 4px of
 padding for that reason.
 
-**Half-hour interval readout**: tapping the clock (`#currentTime`), the glyph
-strip (`.about-glyphs`), or the embed widget toggles one shared
-`localStorage` flag (`glyphclock-interval`, off by default). When on:
-`#intervalReadout` shows the current 30-min phase as a wall-clock range, and
-each cell of the glyph strip shows its 90-min block's range (`.glyph-range`,
-built by `renderGlyphStrip()`). All ranges are `Intl`-converted from the UTC
-phase/block boundaries into the viewer's own time zone (`localRangeText()`);
-`Date` rollover handles the blocks that cross local midnight. `toggleInterval()`
-is the shared entry point; the strip handler ignores clicks on
-`#testModeToggle` (the robot keeps its test-mode job). In the embed widget a
-plain click toggles it (modified/middle clicks still follow the backlink) —
-and the widget's `localStorage` is a separate origin, so its state doesn't
-sync with the main site. The `interval_hint` tooltip param is English-only in
-`content/en/_index.md`; other languages fall back via `| default` in
-`layouts/index.html`, same as the hardcoded `title="Test mode"`.
+**Half-hour interval readout**: tapping the clock (`#currentTime`) or the
+embed widget toggles one shared `localStorage` flag (`glyphclock-interval`,
+off by default). When on, `#intervalReadout` shows the current 30-min phase as
+a wall-clock range, `Intl`-converted from the UTC phase boundaries into the
+viewer's own time zone (`localRangeText()`). `toggleInterval()` is the shared
+entry point. In the embed widget a plain click toggles it (modified/middle
+clicks still follow the backlink) — and the widget's `localStorage` is a
+separate origin, so its state doesn't sync with the main site. The
+`interval_hint` tooltip param is English-only in `content/en/_index.md`; other
+languages fall back via `| default` in `layouts/index.html`.
+
+**The 16-glyph strip was removed (2026-12-10)**: the owner's call, since the
+rolodex shows every glyph on load. It used to show each 90-min block's range
+when the readout was on (browsing ahead covers that now) and held the robot
+that toggled **test mode** — which now opens with `?test` in the URL.
 
 **Adding/editing a translation**: edit the relevant `content/<lang>/*.md`
 JSON file directly (or, for a brand-new key across all languages, easiest to

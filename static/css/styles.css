@@ -313,10 +313,6 @@ body.clock-only .browse-btn {
   background: rgba(80, 80, 120, 0.15);
 }
 
-#testModeToggle:hover {
-  filter: brightness(1.2);
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -782,43 +778,6 @@ body.clock-only .focus-clear {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-}
-
-.about-glyphs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 10px 14px;
-  margin: 2.5rem 0;
-  padding: 1.5rem 0;
-  font-size: 2rem;
-  cursor: pointer;
-  border-top: 1px solid rgba(150, 150, 150, 0.2);
-  border-bottom: 1px solid rgba(150, 150, 150, 0.2);
-}
-
-.about-glyphs > span {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.glyph-range {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.68rem;
-  line-height: 1.2;
-  color: #999;
-  white-space: nowrap;
-}
-
-.glyph-range[hidden] {
-  display: none;
-}
-
-.dark .glyph-range {
-  color: #777;
 }
 
 .about-addon {

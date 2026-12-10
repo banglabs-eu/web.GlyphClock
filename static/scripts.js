@@ -139,11 +139,6 @@
         return localRangeText(phase * 30, 30, true);
     }
 
-    // A whole 90-minute glyph block: block*90 .. block*90+90 after UTC midnight.
-    function blockRangeText(block) {
-        return localRangeText(block * 90, 90, false);
-    }
-
     function intervalShown() {
         try { return localStorage.getItem('glyphclock-interval') === 'true'; } catch (e) { return false; }
     }
@@ -152,25 +147,6 @@
         var next = !intervalShown();
         try { localStorage.setItem('glyphclock-interval', next); } catch (e) {}
         renderPhase(testMode ? testPhase : viewedAbs() % TOTAL_PHASES);
-    }
-
-    // The decorative 16-glyph strip: show each block's local time range beneath
-    // its glyph while the interval readout is toggled on.
-    function renderGlyphStrip() {
-        var strip = document.querySelector('.about-glyphs');
-        if (!strip) return;
-        var show = intervalShown();
-        for (var i = 0; i < strip.children.length && i < 16; i++) {
-            var cell = strip.children[i];
-            var label = cell.querySelector('.glyph-range');
-            if (!label) {
-                label = document.createElement('span');
-                label.className = 'glyph-range';
-                cell.appendChild(label);
-            }
-            label.textContent = blockRangeText(i);
-            label.hidden = !show;
-        }
     }
 
     function ensureGlyphSpans(el) {
@@ -207,7 +183,6 @@
             readout.textContent = browsing ? absRangeText(viewAbs) : intervalRangeText(phase);
             readout.hidden = !(browsing || intervalShown());
         }
-        renderGlyphStrip();
         var el = document.getElementById('currentTime');
         if (el) {
             ensureGlyphSpans(el);
@@ -504,15 +479,6 @@
         });
     }
 
-    // Tapping the glyph strip does the same, and reveals each block's range.
-    var glyphStrip = document.querySelector('.about-glyphs');
-    if (glyphStrip) {
-        glyphStrip.addEventListener('click', function (e) {
-            if (e.target.closest('#testModeToggle')) return; // robot keeps its own job
-            toggleInterval();
-        });
-    }
-
     startTime();
 
     // Rolodex: when the page opens, a card at the bottom flips through all
@@ -570,13 +536,9 @@
 
     document.addEventListener('DOMContentLoaded', function () {
 
-        var toggle = document.getElementById('testModeToggle');
-        if (toggle) {
-            toggle.addEventListener('click', function () {
-                if (testMode) exitTestMode();
-                else enterTestMode();
-            });
-        }
+        // Test mode (step through all 48 phases) opens with ?test in the URL;
+        // it used to be the robot in the glyph strip, removed 2026-12-10.
+        if (/[?&]test\b/.test(location.search) && document.getElementById('currentTime')) enterTestMode();
 
         var prevBtn = document.getElementById('testPrev');
         var nextBtn = document.getElementById('testNext');
