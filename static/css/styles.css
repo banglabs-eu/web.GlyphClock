@@ -927,28 +927,37 @@ body.clock-only .focus-clear {
   .about h1 { font-size: 1.6rem; }
 }
 
-/* Carousel on page load: a row of glyphs at the bottom slides through all
-   16 and stops on the current one, enlarged, then fades away (scripts.js). */
-.glyph-carousel {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  width: min(360px, 90vw);
-  height: 84px;
-  transform: translateX(-50%) translateY(12px);
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  background: rgba(245, 245, 245, 0.92);
-  border-radius: 42px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+/* Intro on page load (scripts.js playCarousel): the clock and what's under it
+   are hidden while a row of glyphs just under the clock scrolls through all
+   16 and back to the current one, which then grows into the clock. */
+#currentTime,
+.about-clock .focus-area {
+  transition: opacity 0.35s ease;
 }
 
-.dark .glyph-carousel {
-  background: rgba(26, 26, 46, 0.92);
+.about-clock.intro #currentTime,
+.about-clock.intro .focus-area,
+.about-clock.intro .interval-readout,
+.about-clock.intro .clock-play,
+.about-clock.intro .browse-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glyph-carousel {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 24px);
+  width: min(360px, 90vw);
+  height: 84px;
+  transform: translateX(-50%) translateY(8px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
 }
 
 .glyph-carousel--in {
@@ -958,8 +967,7 @@ body.clock-only .focus-clear {
 
 .glyph-carousel--out {
   opacity: 0;
-  transform: translateX(-50%) translateY(12px);
-  transition-duration: 0.45s;
+  transition-duration: 0.4s;
 }
 
 .glyph-carousel__track {
@@ -978,4 +986,13 @@ body.clock-only .focus-clear {
 .glyph-carousel__item img {
   width: 32px;
   height: 32px;
+}
+
+/* The current glyph on its way up into the clock */
+.glyph-carousel__fly {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: opacity 0.3s ease;
 }

@@ -145,16 +145,21 @@ faintly on touch screens): back to the current time (`browse(-TOTAL_PHASES)`,
 leaves test mode) and clock-only, without requesting browser full screen.
 Stops propagation so the document click handler doesn't undo clock-only.
 
-**Glyph carousel on load**: `playCarousel()` (home page only) puts a fixed
-row at the bottom (`.glyph-carousel`, page-coloured pill, edges masked) whose
-track slides through all 16 glyphs (`requestAnimationFrame`, ease-out cubic,
-~1.7 s) and stops with the current block centred and enlarged (items scale and
-fade by distance from centre), then fades away and is removed. `ITEM_W` in
-`scripts.js` must match `.glyph-carousel__item`'s 56px. Replays on a
-back/forward-cache restore (`pageshow` persisted), not on tab switches.
-Skipped under `prefers-reduced-motion`. It replaced a flip-card "rolodex" the
-same day — the owner wanted a carousel, not a flip or a spinning wheel. The
-iOS app gets the same effect (Snippets task 1503).
+**Intro carousel on load**: `playCarousel()` (home page only) adds `.intro`
+to `.about-clock`, which hides the clock, readout, focus, play button and
+arrows. A row of the 16 glyphs (`.glyph-carousel`, absolutely positioned just
+under `.clock-stage`, edges masked) scrolls from 🥐 through all 16 to ♻, then
+back to the current block (`requestAnimationFrame`; items scale/fade by distance
+from centre). The current glyph is then cloned into a fixed `<img>`
+(`.glyph-carousel__fly`) that grows into the clock's centre at the main glyph's
+200px, `.intro` is removed so the real clock fades in under it, and the clone
+fades out. About 3 s in all. `ITEM_W` (56) and `MAIN_GLYPH` (200) in
+`scripts.js` must match the CSS. A 6 s safety timeout always removes `.intro`.
+Replays on a back/forward-cache restore (`pageshow` persisted), not on tab
+switches; skipped under `prefers-reduced-motion`. History, same day: a
+flip-card rolodex, then a bottom-of-screen carousel, then this — the owner
+wanted the carousel under the clock, ending in the clock itself. The iOS app
+gets the same (Snippets task 1503).
 
 **`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
 clock-only collapse). Anything that moves outside its own box — like the

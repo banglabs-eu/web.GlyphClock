@@ -481,39 +481,56 @@
 
     startTime();
 
-    // Carousel: when the page opens, a row of glyphs at the bottom slides
-    // sideways through all 16, slowing down, and stops with the current glyph
-    // in the middle, enlarged; then it fades away. Replays when the page is
-    // reopened from the back/forward cache too.
-    var ITEM_W = 56;
+    // Intro carousel: when the page opens, the clock is hidden and a row of
+    // glyphs just under it scrolls from the first glyph through all 16, then
+    // back to the current one, which grows up into the clock's place and
+    // becomes the clock. Replays when the page is reopened from the
+    // back/forward cache too.
+    var ITEM_W = 56; // must match .glyph-carousel__item
+    var MAIN_GLYPH = 200; // must match .glyph-item img
+    function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
     function playCarousel() {
-        if (!document.getElementById('currentTime')) return; // home page only
+        var clock = document.getElementById('currentTime');
+        var stage = document.querySelector('.clock-stage');
+        var aboutClock = document.querySelector('.about-clock');
+        if (!clock || !stage || !aboutClock) return; // home page only
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var old = document.querySelector('.glyph-carousel');
         if (old) old.parentNode.removeChild(old);
+
+        aboutClock.classList.add('intro');
+        // Whatever happens, never leave the clock hidden.
+        var safety = setTimeout(function () { aboutClock.classList.remove('intro'); }, 6000);
+
         var wrap = document.createElement('div');
         wrap.className = 'glyph-carousel';
         wrap.setAttribute('aria-hidden', 'true');
         var track = document.createElement('div');
         track.className = 'glyph-carousel__track';
-        var current = Math.floor((nowAbs() % TOTAL_PHASES) / 3);
         var items = [];
-        // Two cycles, so it can travel the whole 16 and land on the current one.
-        for (var k = 0; k < 32 + 4; k++) {
+        for (var k = 0; k < 16; k++) {
             var it = document.createElement('span');
             it.className = 'glyph-carousel__item';
             var img = document.createElement('img');
             img.alt = '';
             img.draggable = false;
-            img.src = '/emoji/' + SYMBOL_SVGS[k % 16] + '.svg';
+            img.src = '/emoji/' + SYMBOL_SVGS[k] + '.svg';
             it.appendChild(img);
             track.appendChild(it);
             items.push(it);
         }
         wrap.appendChild(track);
-        document.body.appendChild(wrap);
+        stage.appendChild(wrap);
+
         var width = wrap.clientWidth;
-        var from = current, to = current + 16, duration = 1700, t0 = null;
+        var current = Math.floor((nowAbs() % TOTAL_PHASES) / 3);
+        var legs = [
+            { from: 0, to: 15, ms: 1500, ease: easeInOut },
+            { from: 15, to: current, ms: 400 + 45 * (15 - current), ease: easeOut }
+        ];
+        var leg = 0, t0 = null;
+
         function place(pos) {
             track.style.transform = 'translateX(' + (width / 2 - (pos + 0.5) * ITEM_W) + 'px)';
             for (var i = 0; i < items.length; i++) {
@@ -522,19 +539,51 @@
                 items[i].style.opacity = String(1 - d * 0.25);
             }
         }
-        function remove() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
         function frame(ts) {
             if (t0 === null) t0 = ts;
-            var t = Math.min(1, (ts - t0) / duration);
-            var eased = 1 - Math.pow(1 - t, 3); // fast, then easing to a stop
-            place(from + (to - from) * eased);
+            var L = legs[leg];
+            var t = Math.min(1, (ts - t0) / L.ms);
+            place(L.from + (L.to - L.from) * L.ease(t));
             if (t < 1) { requestAnimationFrame(frame); return; }
-            setTimeout(function () {
-                wrap.classList.add('glyph-carousel--out');
-                setTimeout(remove, 450);
-            }, 600);
+            leg++;
+            t0 = null;
+            if (leg < legs.length) { setTimeout(function () { requestAnimationFrame(frame); }, 150); return; }
+            setTimeout(grow, 250);
         }
-        place(from);
+        // The current glyph leaves the row and grows into the clock.
+        function grow() {
+            var src = items[current].querySelector('img');
+            var r = src.getBoundingClientRect();
+            var c = clock.getBoundingClientRect();
+            var fly = document.createElement('img');
+            fly.src = src.src;
+            fly.alt = '';
+            fly.className = 'glyph-carousel__fly';
+            fly.style.left = r.left + 'px';
+            fly.style.top = r.top + 'px';
+            fly.style.width = r.width + 'px';
+            fly.style.height = r.height + 'px';
+            document.body.appendChild(fly);
+            src.style.visibility = 'hidden';
+            wrap.classList.add('glyph-carousel--out');
+            var dx = c.left + c.width / 2 - MAIN_GLYPH / 2 - r.left;
+            var dy = c.top + c.height / 2 - MAIN_GLYPH / 2 - r.top;
+            var scale = MAIN_GLYPH / r.width;
+            function done() {
+                clearTimeout(safety);
+                aboutClock.classList.remove('intro');
+                if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+                setTimeout(function () { if (fly.parentNode) fly.parentNode.removeChild(fly); }, 350);
+                fly.style.opacity = '0';
+            }
+            if (!fly.animate) { done(); return; }
+            fly.animate([
+                { transform: 'translate(0, 0) scale(1)' },
+                { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')' }
+            ], { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).onfinish = done;
+        }
+
+        place(0);
         requestAnimationFrame(function () { wrap.classList.add('glyph-carousel--in'); });
         requestAnimationFrame(frame);
     }
