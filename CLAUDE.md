@@ -125,7 +125,8 @@ clock-only alone). A click/tap anywhere, Esc, or leaving browser full screen
 still jumps straight into clock-only mode.
 
 **Planning a focus ahead**: arrows beside the clock (`#browsePrev`/`#browseNext`,
-shown on hover, faint on touch screens; ←/→ keys, Esc back to now) step through
+shown on hover; ←/→ keys, Esc back to now; on touch screens — `(hover: none)` —
+the arrows are hidden and a horizontal swipe on `.clock-stage` does the same) step through
 phases from now up to 47 ahead — one cycle, never round to the same glyph time
 again. Phases are counted from the epoch (`Math.floor(Date.now() / 1800000)`,
 so `% 48` is the phase of the UTC day); `viewAbs` is the one browsed, `null`

@@ -453,6 +453,25 @@
     var browseNext = document.getElementById('browseNext');
     if (browsePrev) browsePrev.addEventListener('click', function () { browse(-1); });
     if (browseNext) browseNext.addEventListener('click', function () { browse(1); });
+    // On a phone: swipe the clock left for later, right for earlier.
+    var clockStage = document.querySelector('.clock-stage');
+    if (clockStage) {
+        var swipeX = null, swipeY = 0;
+        clockStage.addEventListener('touchstart', function (e) {
+            if (e.touches.length !== 1) { swipeX = null; return; }
+            swipeX = e.touches[0].clientX;
+            swipeY = e.touches[0].clientY;
+        }, { passive: true });
+        clockStage.addEventListener('touchend', function (e) {
+            if (swipeX === null || document.body.classList.contains('clock-only')) return;
+            var dx = e.changedTouches[0].clientX - swipeX;
+            var dy = e.changedTouches[0].clientY - swipeY;
+            swipeX = null;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            browse(dx < 0 ? 1 : -1);
+        });
+    }
+
     document.addEventListener('keydown', function (e) {
         if (testMode || !browseNext) return;
         var t = e.target;

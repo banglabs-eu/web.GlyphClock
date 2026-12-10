@@ -56,9 +56,10 @@ h2 {
 .dark .browse-btn { color: #666; }
 .dark .browse-btn:hover { color: #e0e0e0; }
 
-/* Touch screens have no hover: keep the arrows faintly visible */
+/* Touch screens: no arrows, swipe the clock instead (scripts.js) */
 @media (hover: none) {
-  .browse-btn { opacity: 0.5; }
+  .browse-btn { display: none; }
+  .clock-stage { touch-action: pan-y; }
 }
 
 .browse-btn:disabled,
