@@ -9,5 +9,6 @@
   "footer": "Készítette a <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Támogatás: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ aktuális fókusz hozzáadása",
   "focus_add_future": "+ jövőbeli fókusz hozzáadása",
+  "focus_placeholder_future": "Mire fog összpontosítani?",
   "focus_placeholder": "Mire összpontosít?"
 }

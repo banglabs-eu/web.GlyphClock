@@ -9,5 +9,6 @@
   "footer": "Gemaakt door <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Ondersteuning: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ huidige focus toevoegen",
   "focus_add_future": "+ toekomstige focus toevoegen",
+  "focus_placeholder_future": "Waar ga je op focussen?",
   "focus_placeholder": "Waar focus je op?"
 }

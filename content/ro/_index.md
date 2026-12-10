@@ -9,5 +9,6 @@
   "footer": "Creat de <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Asistență: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ adaugă focalizarea curentă",
   "focus_add_future": "+ adaugă focalizarea viitoare",
+  "focus_placeholder_future": "Pe ce vă veți concentra?",
   "focus_placeholder": "Pe ce vă concentrați?"
 }

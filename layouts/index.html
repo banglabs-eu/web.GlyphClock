@@ -18,7 +18,7 @@
       <span class="focus-text" id="focusText"></span>
       <button class="focus-clear" id="focusClear">&times;</button>
     </div>
-    <span class="focus-hint" id="focusHint" style="display:none">{{ .Params.focus_placeholder }}</span>
+    <span class="focus-hint" id="focusHint" style="display:none" data-label-now="{{ .Params.focus_placeholder }}" data-label-future="{{ .Params.focus_placeholder_future | default .Params.focus_placeholder }}">{{ .Params.focus_placeholder }}</span>
     <input type="text" class="focus-input" id="focusInput" style="display:none">
   </div>
 </div>

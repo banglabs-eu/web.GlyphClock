@@ -9,5 +9,6 @@
   "footer": "Loonud <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Tugi: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ lisa praegune fookus",
   "focus_add_future": "+ lisa tulevane fookus",
+  "focus_placeholder_future": "Millele hakkate keskenduma?",
   "focus_placeholder": "Millele keskendute?"
 }

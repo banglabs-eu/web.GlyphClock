@@ -550,37 +550,74 @@
             if (leg < legs.length) { setTimeout(function () { requestAnimationFrame(frame); }, 150); return; }
             setTimeout(grow, 250);
         }
-        // The current glyph leaves the row and grows into the clock.
+        // The current glyph leaves the row and grows into the clock. In the
+        // second or third phase it then splits into 2 or 3 copies that glide
+        // to the clock's own places for them (read from the hidden clock, so
+        // the hand-over to the real clock is seamless).
         function grow() {
             var src = items[current].querySelector('img');
             var r = src.getBoundingClientRect();
             var c = clock.getBoundingClientRect();
-            var fly = document.createElement('img');
-            fly.src = src.src;
-            fly.alt = '';
-            fly.className = 'glyph-carousel__fly';
-            fly.style.left = r.left + 'px';
-            fly.style.top = r.top + 'px';
-            fly.style.width = r.width + 'px';
-            fly.style.height = r.height + 'px';
-            document.body.appendChild(fly);
+            var count = (nowAbs() % TOTAL_PHASES) % 3 + 1;
+            var centre = {
+                left: c.left + c.width / 2 - MAIN_GLYPH / 2,
+                top: c.top + c.height / 2 - MAIN_GLYPH / 2,
+                width: MAIN_GLYPH
+            };
+            var slots = clock.querySelectorAll('.glyph-item img');
+            function tf(rect) {
+                return 'translate(' + (rect.left - r.left) + 'px, ' + (rect.top - r.top) + 'px) scale(' +
+                    (rect.width / r.width) + ')';
+            }
             src.style.visibility = 'hidden';
             wrap.classList.add('glyph-carousel--out');
-            var dx = c.left + c.width / 2 - MAIN_GLYPH / 2 - r.left;
-            var dy = c.top + c.height / 2 - MAIN_GLYPH / 2 - r.top;
-            var scale = MAIN_GLYPH / r.width;
+
+            var flies = [];
+            for (var n = 0; n < count; n++) {
+                var fly = document.createElement('img');
+                fly.src = src.src;
+                fly.alt = '';
+                fly.className = 'glyph-carousel__fly';
+                fly.style.left = r.left + 'px';
+                fly.style.top = r.top + 'px';
+                fly.style.width = r.width + 'px';
+                fly.style.height = r.height + 'px';
+                document.body.appendChild(fly);
+                flies.push(fly);
+            }
+            var finished = false;
             function done() {
+                if (finished) return;
+                finished = true;
                 clearTimeout(safety);
                 aboutClock.classList.remove('intro');
                 if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
-                setTimeout(function () { if (fly.parentNode) fly.parentNode.removeChild(fly); }, 350);
-                fly.style.opacity = '0';
+                flies.forEach(function (f) { f.style.opacity = '0'; });
+                setTimeout(function () {
+                    flies.forEach(function (f) { if (f.parentNode) f.parentNode.removeChild(f); });
+                }, 400);
             }
-            if (!fly.animate) { done(); return; }
-            fly.animate([
-                { transform: 'translate(0, 0) scale(1)' },
-                { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')' }
-            ], { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).onfinish = done;
+            if (!flies[0].animate) { done(); return; }
+            var ease = 'cubic-bezier(0.4, 0, 0.2, 1)';
+            flies.forEach(function (fly, n) {
+                var frames;
+                if (count === 1) {
+                    frames = [{ transform: tf(r), easing: ease }, { transform: tf(centre) }];
+                } else {
+                    var slot = slots[n] ? slots[n].getBoundingClientRect() : centre;
+                    frames = [
+                        { transform: tf(r), easing: ease, offset: 0 },
+                        { transform: tf(centre), offset: 0.5 },
+                        { transform: tf(centre), easing: ease, offset: 0.6 },
+                        { transform: tf(slot), offset: 1 }
+                    ];
+                }
+                var anim = fly.animate(frames, {
+                    duration: count === 1 ? 650 : 1250,
+                    fill: 'forwards'
+                });
+                if (n === 0) anim.onfinish = done;
+            });
         }
 
         place(0);
@@ -619,6 +656,9 @@
 
         function showFocusHint() {
             clearTimeout(focusHintTimer);
+            // "What are you focusing on?" for now, "What will you focus on?" ahead
+            var hint = focusHint.getAttribute(viewAbs === null ? 'data-label-now' : 'data-label-future');
+            if (hint) focusHint.textContent = hint;
             focusHint.classList.remove('focus-hint--faded');
             focusHint.style.display = '';
             focusHintTimer = setTimeout(function () {

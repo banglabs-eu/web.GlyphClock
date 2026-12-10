@@ -9,5 +9,6 @@
   "footer": "Skapat av <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Support: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ lägg till nuvarande fokus",
   "focus_add_future": "+ lägg till framtida fokus",
+  "focus_placeholder_future": "Vad ska du fokusera på?",
   "focus_placeholder": "Vad fokuserar du på?"
 }

@@ -9,5 +9,6 @@
   "footer": "Creato da <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Assistenza: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
   "focus_add": "+ aggiungi focus attuale",
   "focus_add_future": "+ aggiungi focus futuro",
+  "focus_placeholder_future": "Su cosa ti concentrerai?",
   "focus_placeholder": "Su cosa ti stai concentrando?"
 }

@@ -139,7 +139,9 @@ so `% 48` is the phase of the UTC day); `viewAbs` is the one browsed, `null`
 when live. While browsing, the readout shows that phase's local range (with the
 weekday if not today) and the focus area shows/edits the focus planned for it;
 its add button swaps `focus_add` ("add current focus") for `focus_add_future`
-("add future focus", in every language's `_index.md`) via `data-label-*`.
+("add future focus", in every language's `_index.md`) via `data-label-*`, and
+the input hint likewise swaps `focus_placeholder` ("What are you focusing on?")
+for `focus_placeholder_future` ("What will you focus on?").
 Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
 `{absPhase: text}`. `promotePlanned()` (on every tick, render and
 `visibilitychange`) moves a plan whose time has come into `glyphclock-focus`
@@ -156,10 +158,13 @@ to `.about-clock`, which hides the clock, readout, focus, play button and
 arrows. A row of the 16 glyphs (`.glyph-carousel`, absolutely positioned just
 under `.clock-stage`, edges masked) scrolls from 🥐 through all 16 to ♻, then
 back to the current block (`requestAnimationFrame`; items scale/fade by distance
-from centre). The current glyph is then cloned into a fixed `<img>`
-(`.glyph-carousel__fly`) that grows into the clock's centre at the main glyph's
-200px, `.intro` is removed so the real clock fades in under it, and the clone
-fades out. About 3 s in all. `ITEM_W` (56) and `MAIN_GLYPH` (200) in
+from centre). The current glyph is then cloned into fixed `<img>`s
+(`.glyph-carousel__fly`, one per copy) that grow into the clock's centre at the
+main glyph's 200px; in phase 2 or 3 they then split and glide to the clock's
+own 2- or 3-copy places, read from the hidden clock's `.glyph-item img` rects
+(still laid out under `opacity: 0`), so they land exactly where the real
+glyphs are. `.intro` is then removed so the real clock fades in under them,
+and the clones fade out. About 3 s in all. `ITEM_W` (56) and `MAIN_GLYPH` (200) in
 `scripts.js` must match the CSS. A 6 s safety timeout always removes `.intro`.
 Replays on a back/forward-cache restore (`pageshow` persisted), not on tab
 switches; skipped under `prefers-reduced-motion`. History, same day: a
