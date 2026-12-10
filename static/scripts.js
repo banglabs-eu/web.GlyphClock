@@ -481,58 +481,65 @@
 
     startTime();
 
-    // Rolodex: when the page opens, a card at the bottom flips through all
-    // 16 glyphs, slowing down, ends on the current one and fades away.
-    // Replays when the page is reopened from the back/forward cache too.
-    function playRolodex() {
+    // Carousel: when the page opens, a row of glyphs at the bottom slides
+    // sideways through all 16, slowing down, and stops with the current glyph
+    // in the middle, enlarged; then it fades away. Replays when the page is
+    // reopened from the back/forward cache too.
+    var ITEM_W = 56;
+    function playCarousel() {
         if (!document.getElementById('currentTime')) return; // home page only
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var old = document.querySelector('.rolodex');
+        var old = document.querySelector('.glyph-carousel');
         if (old) old.parentNode.removeChild(old);
         var wrap = document.createElement('div');
-        wrap.className = 'rolodex';
+        wrap.className = 'glyph-carousel';
         wrap.setAttribute('aria-hidden', 'true');
-        var card = document.createElement('div');
-        card.className = 'rolodex-card';
-        var img = document.createElement('img');
-        img.alt = '';
-        img.draggable = false;
-        card.appendChild(img);
-        wrap.appendChild(card);
+        var track = document.createElement('div');
+        track.className = 'glyph-carousel__track';
+        var current = Math.floor((nowAbs() % TOTAL_PHASES) / 3);
+        var items = [];
+        // Two cycles, so it can travel the whole 16 and land on the current one.
+        for (var k = 0; k < 32 + 4; k++) {
+            var it = document.createElement('span');
+            it.className = 'glyph-carousel__item';
+            var img = document.createElement('img');
+            img.alt = '';
+            img.draggable = false;
+            img.src = '/emoji/' + SYMBOL_SVGS[k % 16] + '.svg';
+            it.appendChild(img);
+            track.appendChild(it);
+            items.push(it);
+        }
+        wrap.appendChild(track);
         document.body.appendChild(wrap);
-        if (!card.animate) { wrap.parentNode.removeChild(wrap); return; }
-
-        var last = Math.floor((nowAbs() % TOTAL_PHASES) / 3);
-        var flips = 15, i = 0;
-        function show(k) { img.src = '/emoji/' + SYMBOL_SVGS[(last + 1 + k) % 16] + '.svg'; }
+        var width = wrap.clientWidth;
+        var from = current, to = current + 16, duration = 1700, t0 = null;
+        function place(pos) {
+            track.style.transform = 'translateX(' + (width / 2 - (pos + 0.5) * ITEM_W) + 'px)';
+            for (var i = 0; i < items.length; i++) {
+                var d = Math.min(Math.abs(i - pos), 3);
+                items[i].style.transform = 'scale(' + (1.5 - d * 0.25) + ')';
+                items[i].style.opacity = String(1 - d * 0.25);
+            }
+        }
         function remove() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
-        function finish() {
-            wrap.animate([
-                { opacity: 1, transform: 'translateX(-50%)' },
-                { opacity: 0, transform: 'translateX(-50%) translateY(12px)' }
-            ], { duration: 400, easing: 'ease-in', fill: 'forwards' }).onfinish = remove;
+        function frame(ts) {
+            if (t0 === null) t0 = ts;
+            var t = Math.min(1, (ts - t0) / duration);
+            var eased = 1 - Math.pow(1 - t, 3); // fast, then easing to a stop
+            place(from + (to - from) * eased);
+            if (t < 1) { requestAnimationFrame(frame); return; }
+            setTimeout(function () {
+                wrap.classList.add('glyph-carousel--out');
+                setTimeout(remove, 450);
+            }, 600);
         }
-        function flip() {
-            if (i >= flips) { setTimeout(finish, 500); return; }
-            var t = i / (flips - 1);
-            var d = 50 + t * t * 140; // quick at first, slowing to a stop
-            card.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }],
-                { duration: d / 2, easing: 'ease-in' }).onfinish = function () {
-                i++;
-                show(i);
-                card.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }],
-                    { duration: d / 2, easing: 'ease-out' }).onfinish = flip;
-            };
-        }
-        show(0);
-        wrap.animate([
-            { opacity: 0, transform: 'translateX(-50%) translateY(12px)' },
-            { opacity: 1, transform: 'translateX(-50%)' }
-        ], { duration: 250, easing: 'ease-out', fill: 'forwards' });
-        setTimeout(flip, 250);
+        place(from);
+        requestAnimationFrame(function () { wrap.classList.add('glyph-carousel--in'); });
+        requestAnimationFrame(frame);
     }
-    playRolodex();
-    window.addEventListener('pageshow', function (e) { if (e.persisted) playRolodex(); });
+    playCarousel();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) playCarousel(); });
 
     document.addEventListener('DOMContentLoaded', function () {
 

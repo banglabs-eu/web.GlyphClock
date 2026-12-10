@@ -145,12 +145,16 @@ faintly on touch screens): back to the current time (`browse(-TOTAL_PHASES)`,
 leaves test mode) and clock-only, without requesting browser full screen.
 Stops propagation so the document click handler doesn't undo clock-only.
 
-**Rolodex on load**: `playRolodex()` (home page only) puts a card at the
-bottom (`.rolodex`, fixed) that flips through all 16 glyphs via the Web
-Animations API, slowing down, ending on the current block, then fades and is
-removed (~2 s). Replays on a back/forward-cache restore (`pageshow` persisted),
-not on tab switches. Skipped under `prefers-reduced-motion`. The iOS app gets
-the same effect (Snippets task 1503).
+**Glyph carousel on load**: `playCarousel()` (home page only) puts a fixed
+row at the bottom (`.glyph-carousel`, page-coloured pill, edges masked) whose
+track slides through all 16 glyphs (`requestAnimationFrame`, ease-out cubic,
+~1.7 s) and stops with the current block centred and enlarged (items scale and
+fade by distance from centre), then fades away and is removed. `ITEM_W` in
+`scripts.js` must match `.glyph-carousel__item`'s 56px. Replays on a
+back/forward-cache restore (`pageshow` persisted), not on tab switches.
+Skipped under `prefers-reduced-motion`. It replaced a flip-card "rolodex" the
+same day — the owner wanted a carousel, not a flip or a spinning wheel. The
+iOS app gets the same effect (Snippets task 1503).
 
 **`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
 clock-only collapse). Anything that moves outside its own box — like the

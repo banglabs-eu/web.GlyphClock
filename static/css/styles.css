@@ -927,38 +927,55 @@ body.clock-only .focus-clear {
   .about h1 { font-size: 1.6rem; }
 }
 
-/* Rolodex on page load: all 16 glyphs flip past in a card at the bottom,
-   ending on the current one, then the card fades away (scripts.js). */
-.rolodex {
+/* Carousel on page load: a row of glyphs at the bottom slides through all
+   16 and stops on the current one, enlarged, then fades away (scripts.js). */
+.glyph-carousel {
   position: fixed;
   left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%);
-  perspective: 400px;
+  bottom: 24px;
+  width: min(360px, 90vw);
+  height: 84px;
+  transform: translateX(-50%) translateY(12px);
+  overflow: hidden;
   pointer-events: none;
   z-index: 50;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  background: rgba(245, 245, 245, 0.92);
+  border-radius: 42px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
 }
 
-.rolodex-card {
-  width: 64px;
-  height: 64px;
+.dark .glyph-carousel {
+  background: rgba(26, 26, 46, 0.92);
+}
+
+.glyph-carousel--in {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.glyph-carousel--out {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+  transition-duration: 0.45s;
+}
+
+.glyph-carousel__track {
   display: flex;
+  height: 100%;
   align-items: center;
+  will-change: transform;
+}
+
+.glyph-carousel__item {
+  flex: 0 0 56px;
+  display: flex;
   justify-content: center;
-  background: #fff;
-  border: 1px solid rgba(150, 150, 150, 0.3);
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  backface-visibility: hidden;
 }
 
-.rolodex-card img {
-  width: 40px;
-  height: 40px;
-}
-
-.dark .rolodex-card {
-  background: #24243e;
-  border-color: rgba(100, 100, 140, 0.4);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+.glyph-carousel__item img {
+  width: 32px;
+  height: 32px;
 }
