@@ -435,7 +435,8 @@ body.clock-only {
 
 /* Theme toggle */
 .theme-toggle,
-.fullscreen-toggle {
+.fullscreen-toggle,
+.planner-link {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,19 +451,24 @@ body.clock-only {
 }
 
 .theme-toggle:hover,
-.fullscreen-toggle:hover {
+.fullscreen-toggle:hover,
+.planner-link:hover,
+.planner-link--active {
   border-color: rgba(100, 100, 100, 0.6);
   color: #222;
 }
 
 .dark .theme-toggle,
-.dark .fullscreen-toggle {
+.dark .fullscreen-toggle,
+.dark .planner-link {
   border-color: rgba(100, 100, 140, 0.4);
   color: #999;
 }
 
 .dark .theme-toggle:hover,
-.dark .fullscreen-toggle:hover {
+.dark .fullscreen-toggle:hover,
+.dark .planner-link:hover,
+.dark .planner-link--active {
   border-color: rgba(120, 120, 160, 0.6);
   color: #e0e0e0;
 }

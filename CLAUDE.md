@@ -72,7 +72,7 @@ layouts/_default/planners.html Planners page template (front matter `layout: "pl
 layouts/404.html              Standalone 404 (not translated, same for every path)
 layouts/_default/sitemap.xml  Custom sitemap override — adds hreflang <xhtml:link> per URL
 layouts/partials/head.html    Meta/OG/Twitter/canonical/hreflang/JSON-LD, shared by every page
-layouts/partials/nav.html     Logo, dark-mode toggle button, language-switcher link list
+layouts/partials/nav.html     Logo, planner link (list icon, `site.GetPage "/planner"`, highlighted on the planner page), dark-mode toggle, language-switcher link list
 static/scripts.js             Client app logic (IIFE): clock, dark mode, nav behavior, focus feature, clock-only fade
 static/js/why-citations.js    Why-page-only: wraps cited researcher names in hoverable links to Snippets
 static/css/styles.css         All layout/theme CSS, unchanged from the pre-Hugo site
@@ -180,8 +180,8 @@ gets the same (Snippets task 1503).
 
 **The GlyphClock planner is its own page** (`planner.html`, per language;
 `content/<lang>/planner.md`, `layouts/_default/planner.html`; the owner,
-2026-12-13: "a normal GlyphClock and a GlyphClock planner"). The home page only
-links to it (`planner_heading` in `_index.md`, which is also the page's title).
+2026-12-13: "a normal GlyphClock and a GlyphClock planner"). The nav's list icon
+(every page) and a link on the home page lead to it (`planner_heading` in `_index.md`, which is also the page's title).
 The page's input hints come from the home page's `focus_placeholder` /
 `focus_placeholder_future` via `site.Home.Params`. It holds `#dayTimeline`, an
 `<ol>` filled by `renderTimeline()`: the current glyph and the 15 after it —
