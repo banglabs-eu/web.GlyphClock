@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Read more: Thinking Behind GlyphClock</a>",
   "planners_link": "<a href=\"planners.html\">Free printable planners</a>",
   "footer": "Created by <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Support: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "GlyphClock planner",
   "focus_add": "+ add current focus",
   "focus_add_future": "+ add future focus",
   "focus_placeholder_future": "What will you focus on?",

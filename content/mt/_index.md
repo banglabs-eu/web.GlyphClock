@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Aqra aktar: Il-ħsieb wara GlyphClock</a>",
   "planners_link": "<a href=\"planners.html\">Pjanijiet stampabbli b'xejn</a>",
   "footer": "Maħluq minn <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Appoġġ: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "Pjanifikatur GlyphClock",
   "focus_add": "+ żid il-fokus attwali",
   "focus_add_future": "+ żid fokus futur",
   "focus_placeholder_future": "Fuq xiex se tiffoka?",

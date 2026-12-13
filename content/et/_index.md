@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Loe lisaks: Mõttekäik GlyphClocki taga</a>",
   "planners_link": "<a href=\"planners.html\">Tasuta prinditavad planeerijad</a>",
   "footer": "Loonud <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Tugi: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "GlyphClocki planeerija",
   "focus_add": "+ lisa praegune fookus",
   "focus_add_future": "+ lisa tulevane fookus",
   "focus_placeholder_future": "Millele hakkate keskenduma?",

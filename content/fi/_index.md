@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Lue lisää: Ajattelu GlyphClockin takana</a>",
   "planners_link": "<a href=\"planners.html\">Ilmaiset tulostettavat suunnittelijat</a>",
   "footer": "Luonut <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Tuki: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "GlyphClock-suunnittelija",
   "focus_add": "+ lisää nykyinen keskittyminen",
   "focus_add_future": "+ lisää tuleva keskittyminen",
   "focus_placeholder_future": "Mihin aiot keskittyä?",

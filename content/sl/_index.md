@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Preberite več: Razmišljanje za GlyphClock</a>",
   "planners_link": "<a href=\"planners.html\">Brezplačni tiskljivi planerji</a>",
   "footer": "Ustvaril <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Podpora: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "Načrtovalnik GlyphClock",
   "focus_add": "+ dodaj trenutno osredotočenje",
   "focus_add_future": "+ dodaj prihodnje osredotočenje",
   "focus_placeholder_future": "Na kaj se boste osredotočili?",

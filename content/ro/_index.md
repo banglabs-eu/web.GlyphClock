@@ -7,6 +7,7 @@
   "why_link": "<a href=\"why.html\">Citește mai mult: Gândirea din spatele GlyphClock</a>",
   "planners_link": "<a href=\"planners.html\">Planificatoare printabile gratuite</a>",
   "footer": "Creat de <a href=\"https://bang-labs.eu\" class=\"banglabs-brand\">Bang Labs</a>. &middot; Asistență: <a href=\"mailto:apple@bkjems.eu\">apple@bkjems.eu</a> &middot; Emoji: <a href=\"https://github.com/googlefonts/noto-emoji\">Noto Emoji</a> (<a href=\"/emoji/LICENSE.txt\">Apache 2.0</a>)",
+  "planner_heading": "Planificator GlyphClock",
   "focus_add": "+ adaugă focalizarea curentă",
   "focus_add_future": "+ adaugă focalizarea viitoare",
   "focus_placeholder_future": "Pe ce vă veți concentra?",

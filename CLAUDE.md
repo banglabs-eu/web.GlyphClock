@@ -63,7 +63,7 @@ content/<lang>/why.md         "Thinking Behind GlyphClock" page content, per lan
 content/<lang>/privacy.md     Privacy policy content, per language
 content/<lang>/planners.md    Printable-planners download page content, per language
 layouts/_default/baseof.html  Shared shell: <head>, .content-layer/.about wrapper, nav, extra_scripts block
-layouts/index.html            Home page template (clock, play button, focus feature, store/extension badges)
+layouts/index.html            Home page template (clock, play button, focus feature, GlyphClock planner list, store/extension badges)
 layouts/_default/why.html     Why page template (selected via front matter `layout: "why"`)
 layouts/_default/privacy.html Privacy page template (front matter `layout: "privacy"`)
 layouts/_default/planners.html Planners page template (front matter `layout: "planners"`) — lists downloadable PDFs from static/planners/
@@ -142,11 +142,13 @@ its add button swaps `focus_add` ("add current focus") for `focus_add_future`
 ("add future focus", in every language's `_index.md`) via `data-label-*`, and
 the input hint likewise swaps `focus_placeholder` ("What are you focusing on?")
 for `focus_placeholder_future` ("What will you focus on?").
-Storage: `glyphclock-focus` is the current focus; `glyphclock-plan` is JSON
-`{absPhase: text}`. `promotePlanned()` (on every tick, render and
-`visibilitychange`) moves a plan whose time has come into `glyphclock-focus`
-and drops past entries — a planned focus then stays until replaced, it does not
-revert after its half hour.
+Storage: `glyphclock-plan` is JSON `{absPhase: text}`, the current half-hour
+included. **A focus belongs to the half-hour it was set for and is forgotten
+when that half-hour ends — nothing is carried forward** (owner, 2026-12-13;
+until then a planned focus was promoted into a separate `glyphclock-focus` and
+stayed until replaced). `dropPast()` (every tick, render and
+`visibilitychange`) deletes past entries. A leftover `glyphclock-focus` is
+migrated once, on load, into the current half-hour and removed.
 
 **Play button** (`#clockPlay`, under the clock, shown with the arrows; always
 faintly on touch screens): back to the current time (`browse(-TOTAL_PHASES)`,
@@ -174,17 +176,24 @@ flip-card rolodex, then a bottom-of-screen carousel, then this — the owner
 wanted the carousel under the clock, ending in the clock itself. The iOS app
 gets the same (Snippets task 1503).
 
-**The coming day** (`#dayTimeline`, an `<ol>` between the clock and the
-About heading; `renderTimeline()`): the current glyph and the 15 after it —
-one cycle, so every half-hour listed is within the 47-phase browse limit —
-each with its local block range and one line per half-hour (`·`, `··`, `···`)
-showing the current focus or the planned one; past half-hours of the current
-block are left out. Re-rendered from `setCurrentFocus`/`setFocusFor` and every
-tick. Tapping a half-hour calls `goToPhase()`: the clock browses to it and the
-page scrolls to the top. Parallax: on scroll (rAF-throttled) each row's glyph
-shifts and scales, and the row fades, by its distance from the middle of the
-screen; off under `prefers-reduced-motion`. `.about > .day-timeline` overrides
-the 500px child clip with 4000px. It also teaches the glyph order.
+**The GlyphClock planner** (`.glyph-planner`, a section with its own heading
+— `planner_heading`, in all 25 languages — holding `#dayTimeline`, an `<ol>`,
+between the clock and the About heading; `renderTimeline()`): the current glyph
+and the 15 after it — one cycle, so every half-hour listed is within the
+47-phase browse limit — each with its local block range and one line per
+half-hour (`·`, `··`, `···`) showing the focus set for it; past half-hours of
+the current block are left out. **Entries are written straight into the list**
+(owner, 2026-12-13; before, a tap took the clock there): tapping a half-hour
+turns its text into an input (`editTimelinePhase()`, placeholder from the
+list's `data-label-now`/`-future`); Enter or blur saves (empty clears), Esc
+cancels. While one is open `renderTimeline()` defers (`timelineEditing` /
+`timelinePending`), and closing it restores the line in place rather than
+rebuilding, so a click that blurred one entry still lands on the next.
+Re-rendered from `setFocusFor` and every tick. Parallax: on scroll
+(rAF-throttled) each row's glyph shifts and scales, and the row fades, by its
+distance from the middle of the screen; off under `prefers-reduced-motion`.
+`.about > .glyph-planner` overrides the 500px child clip with 4000px. It also
+teaches the glyph order.
 
 **`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
 clock-only collapse). Anything that moves outside its own box — like the

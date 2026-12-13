@@ -23,7 +23,10 @@
   </div>
 </div>
 
-<ol class="day-timeline" id="dayTimeline"></ol>
+<section class="glyph-planner" aria-labelledby="plannerHeading">
+  <h2 class="glyph-planner__heading" id="plannerHeading">{{ .Params.planner_heading | default "GlyphClock planner" }}</h2>
+  <ol class="day-timeline" id="dayTimeline" data-label-now="{{ .Params.focus_placeholder }}" data-label-future="{{ .Params.focus_placeholder_future | default .Params.focus_placeholder }}"></ol>
+</section>
 
 <h1>{{ .Params.heading }}</h1>
 

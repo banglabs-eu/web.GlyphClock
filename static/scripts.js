@@ -22,8 +22,10 @@
     function nowAbs() { return Math.floor(Date.now() / PHASE_MS); }
     function viewedAbs() { return viewAbs === null ? nowAbs() : viewAbs; }
 
-    // Focus storage: 'glyphclock-focus' is the focus for now;
-    // 'glyphclock-plan' maps a future absolute phase to the focus planned for it.
+    // Focus storage: 'glyphclock-plan' maps an absolute phase to the focus set
+    // for it, the current half-hour included. A focus belongs to the half-hour
+    // it was set for: once that half-hour is over it is dropped, never carried
+    // into the next one.
     function loadPlan() {
         try { return JSON.parse(localStorage.getItem('glyphclock-plan')) || {}; } catch (e) { return {}; }
     }
@@ -33,44 +35,38 @@
             else localStorage.removeItem('glyphclock-plan');
         } catch (e) {}
     }
-    function getCurrentFocus() {
-        try { return localStorage.getItem('glyphclock-focus') || ''; } catch (e) { return ''; }
-    }
-    function setCurrentFocus(val) {
-        try {
-            if (val) localStorage.setItem('glyphclock-focus', val);
-            else localStorage.removeItem('glyphclock-focus');
-        } catch (e) {}
-        renderTimeline();
-    }
     function getFocusFor(abs) {
-        if (abs <= nowAbs()) return getCurrentFocus();
         return loadPlan()[abs] || '';
     }
-    function setFocusFor(abs, val) {
-        if (abs <= nowAbs()) { setCurrentFocus(val); return; }
+    function getCurrentFocus() { return getFocusFor(nowAbs()); }
+    function storeFocus(abs, val) {
         var plan = loadPlan();
         if (val) plan[abs] = val; else delete plan[abs];
         savePlan(plan);
+    }
+    function setFocusFor(abs, val) {
+        storeFocus(Math.max(abs, nowAbs()), val);
         renderTimeline();
     }
-    // When a planned phase arrives, its focus becomes the current focus.
-    // Entries whose time has passed are dropped; if several passed while the
-    // page was closed, the latest one wins.
-    function promotePlanned() {
-        var plan = loadPlan(), now = nowAbs(), latest = -1, latestText = '', changed = false;
+    // Forget every focus whose half-hour has passed.
+    function dropPast() {
+        var plan = loadPlan(), now = nowAbs(), changed = false;
         for (var k in plan) {
-            var a = parseInt(k, 10);
-            if (!(a > now)) {
-                if (a > latest) { latest = a; latestText = plan[k]; }
-                delete plan[k];
-                changed = true;
-            }
+            if (!(parseInt(k, 10) >= now)) { delete plan[k]; changed = true; }
         }
-        if (!changed) return;
-        if (latest >= 0) setCurrentFocus(latestText);
-        savePlan(plan);
+        if (changed) savePlan(plan);
     }
+    // 'glyphclock-focus' (until 2026-12-13) was a current focus with no
+    // half-hour, carried forward until replaced: it becomes the focus for now.
+    (function migrateCurrentFocus() {
+        try {
+            var old = localStorage.getItem('glyphclock-focus');
+            if (old === null) return;
+            localStorage.removeItem('glyphclock-focus');
+            var plan = loadPlan(), now = nowAbs();
+            if (old && !plan[now]) { plan[now] = old; savePlan(plan); }
+        } catch (e) {}
+    })();
 
     // A browsed phase as a local time range, with the weekday when it is not today.
     function absRangeText(abs, phases) {
@@ -224,7 +220,7 @@
     }
 
     function updateValues() {
-        promotePlanned();
+        dropPast();
         renderTimeline();
         if (viewAbs !== null && viewAbs <= nowAbs()) viewAbs = null;
         refreshFocus();
@@ -253,18 +249,21 @@
         updateBrowseUi();
     }
 
-    // The coming day below the clock: the current glyph and the 15 after it,
-    // one cycle, each with its time range and the focus set or planned for
-    // each of its half-hours. Scrolling gives the glyphs a gentle parallax.
-    // Tap a half-hour to bring the clock to it.
+    // The GlyphClock planner below the clock: the current glyph and the 15
+    // after it, one cycle, each with its time range and the focus set for each
+    // of its half-hours. Tap a half-hour to write its focus right there.
+    // Scrolling gives the glyphs a gentle parallax.
     var timelineRows = [];
+    var timelineEditing = false;   // an entry is open: don't rebuild under it
+    var timelinePending = false;   // a rebuild was asked for meanwhile
     function renderTimeline() {
         var list = document.getElementById('dayTimeline');
         if (!list) return;
+        if (timelineEditing) { timelinePending = true; return; }
+        timelinePending = false;
         var now = nowAbs();
         var first = now - (now % TOTAL_PHASES) % 3; // start of the current block
         var plan = loadPlan();
-        var current = getCurrentFocus();
         list.textContent = '';
         timelineRows = [];
         for (var k = 0; k < 16; k++) {
@@ -286,9 +285,8 @@
             for (var n = 0; n < 3; n++) {
                 var abs = start + n;
                 if (abs < now) continue; // already over
-                var text = abs === now ? current : (plan[abs] || '');
-                var line = document.createElement('button');
-                line.type = 'button';
+                var text = plan[abs] || '';
+                var line = document.createElement('div');
                 line.className = 'day-row__phase' + (text ? '' : ' day-row__phase--empty') +
                     (abs === now ? ' day-row__phase--now' : '');
                 line.setAttribute('data-abs', abs);
@@ -296,7 +294,8 @@
                 dots.className = 'day-row__dots';
                 dots.textContent = ['·', '··', '···'][n];
                 line.appendChild(dots);
-                var t = document.createElement('span');
+                var t = document.createElement('button');
+                t.type = 'button';
                 t.className = 'day-row__text';
                 t.textContent = text || '+';
                 line.appendChild(t);
@@ -332,20 +331,51 @@
     }, { passive: true });
     window.addEventListener('resize', updateParallax);
 
-    function goToPhase(abs) {
-        if (testMode) exitTestMode();
-        var now = nowAbs();
-        viewAbs = abs > now ? abs : null;
-        renderPhase(viewedAbs() % TOTAL_PHASES);
-        refreshFocus();
-        updateBrowseUi();
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    // Writing a focus straight into the planner: the half-hour's text turns
+    // into an input. Enter or leaving it saves (empty clears), Esc cancels.
+    function editTimelinePhase(line) {
+        var list = document.getElementById('dayTimeline');
+        var abs = parseInt(line.getAttribute('data-abs'), 10);
+        var t = line.querySelector('.day-row__text');
+        if (!t || timelineEditing) return;
+        timelineEditing = true;
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'day-row__input';
+        input.value = getFocusFor(abs);
+        input.placeholder = list.getAttribute(abs <= nowAbs() ? 'data-label-now' : 'data-label-future') || '';
+        input.setAttribute('aria-label', absRangeText(abs));
+        line.replaceChild(input, t);
+        line.classList.add('day-row__phase--editing');
+        input.focus();
+        var done = false;
+        // Put the line back in place rather than rebuilding the list, so a
+        // click that moved focus to another half-hour still lands on it.
+        function finish(save) {
+            if (done) return;
+            done = true;
+            var val = save ? input.value.trim() : getFocusFor(abs);
+            // A half-hour that ended while typing is gone: nothing to save.
+            if (save && abs >= nowAbs()) { storeFocus(abs, val); refreshFocus(); }
+            t.textContent = val || '+';
+            line.classList.toggle('day-row__phase--empty', !val);
+            line.classList.remove('day-row__phase--editing');
+            line.replaceChild(t, input);
+            timelineEditing = false;
+            if (timelinePending || abs < nowAbs()) renderTimeline();
+        }
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); finish(true); t.focus(); }
+            else if (e.key === 'Escape') { e.stopPropagation(); finish(false); t.focus(); }
+        });
+        input.addEventListener('blur', function () { finish(true); });
     }
     var dayTimeline = document.getElementById('dayTimeline');
     if (dayTimeline) {
         dayTimeline.addEventListener('click', function (e) {
+            if (e.target.closest('.day-row__input')) return;
             var line = e.target.closest('.day-row__phase');
-            if (line) goToPhase(parseInt(line.getAttribute('data-abs'), 10));
+            if (line) editTimelinePhase(line);
         });
     }
 
@@ -775,7 +805,7 @@
         // one planned for a phase ahead. Leaves an open editor alone.
         refreshFocus = function () {
             if (focusInput.style.display !== 'none') return;
-            promotePlanned();
+            dropPast();
             var saved = getFocusFor(viewedAbs());
             // "add current focus" for now, "add future focus" when looking ahead
             var label = focusAdd.getAttribute(viewAbs === null ? 'data-label-now' : 'data-label-future');
