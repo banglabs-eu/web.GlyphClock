@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Params.heading }}</h1>
+
+<p class="about-text">{{ .Params.intro | safeHTML }}</p>
+
+{{/* Filled and edited by scripts.js (renderTimeline); the input hints are the home page's. */}}
+<ol class="day-timeline" id="dayTimeline" data-label-now="{{ site.Home.Params.focus_placeholder }}" data-label-future="{{ site.Home.Params.focus_placeholder_future | default site.Home.Params.focus_placeholder }}"></ol>
+
+<p class="about-creator">{{ .Params.footer | safeHTML }}</p>
+{{ end }}

@@ -782,6 +782,9 @@
         var focusClear = document.getElementById('focusClear');
         var focusHint = document.getElementById('focusHint');
         var focusHintTimer;
+        // Only the home page has the clock's focus area (the planner page has
+        // the list alone): without it refreshFocus stays a no-op.
+        if (!focusAdd || !focusInput || !focusDisplay || !focusText || !focusClear || !focusHint) return;
 
         function showFocusHint() {
             clearTimeout(focusHintTimer);

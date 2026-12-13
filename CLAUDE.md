@@ -62,8 +62,10 @@ content/<lang>/_index.md      Home page content, one JSON-front-matter file per 
 content/<lang>/why.md         "Thinking Behind GlyphClock" page content, per language
 content/<lang>/privacy.md     Privacy policy content, per language
 content/<lang>/planners.md    Printable-planners download page content, per language
+content/<lang>/planner.md     GlyphClock planner page content (title/intro/footer), per language
 layouts/_default/baseof.html  Shared shell: <head>, .content-layer/.about wrapper, nav, extra_scripts block
-layouts/index.html            Home page template (clock, play button, focus feature, GlyphClock planner list, store/extension badges)
+layouts/index.html            Home page template (clock, play button, focus feature, link to the planner, store/extension badges)
+layouts/_default/planner.html  GlyphClock planner page (front matter `layout: "planner"`) — the next cycle's half-hours, written into directly
 layouts/_default/why.html     Why page template (selected via front matter `layout: "why"`)
 layouts/_default/privacy.html Privacy page template (front matter `layout: "privacy"`)
 layouts/_default/planners.html Planners page template (front matter `layout: "planners"`) — lists downloadable PDFs from static/planners/
@@ -176,13 +178,18 @@ flip-card rolodex, then a bottom-of-screen carousel, then this — the owner
 wanted the carousel under the clock, ending in the clock itself. The iOS app
 gets the same (Snippets task 1503).
 
-**The GlyphClock planner** (`.glyph-planner`, a section with its own heading
-— `planner_heading`, in all 25 languages — holding `#dayTimeline`, an `<ol>`,
-between the clock and the About heading; `renderTimeline()`): the current glyph
-and the 15 after it — one cycle, so every half-hour listed is within the
-47-phase browse limit — each with its local block range and one line per
-half-hour (`·`, `··`, `···`) showing the focus set for it; past half-hours of
-the current block are left out. **Entries are written straight into the list**
+**The GlyphClock planner is its own page** (`planner.html`, per language;
+`content/<lang>/planner.md`, `layouts/_default/planner.html`; the owner,
+2026-12-13: "a normal GlyphClock and a GlyphClock planner"). The home page only
+links to it (`planner_heading` in `_index.md`, which is also the page's title).
+The page's input hints come from the home page's `focus_placeholder` /
+`focus_placeholder_future` via `site.Home.Params`. It holds `#dayTimeline`, an
+`<ol>` filled by `renderTimeline()`: the current glyph and the 15 after it —
+one cycle, so every half-hour listed is within the clock's 47-phase browse
+limit — each with its local block range and one line per half-hour (`·`, `··`,
+`···`) showing the focus set for it; past half-hours of the current block are
+left out. The clock and the planner share `glyphclock-plan`, so what is
+written here shows on the clock in its half-hour. **Entries are written straight into the list**
 (owner, 2026-12-13; before, a tap took the clock there): tapping a half-hour
 turns its text into an input (`editTimelinePhase()`, placeholder from the
 list's `data-label-now`/`-future`); Enter or blur saves (empty clears), Esc
@@ -192,8 +199,13 @@ rebuilding, so a click that blurred one entry still lands on the next.
 Re-rendered from `setFocusFor` and every tick. Parallax: on scroll
 (rAF-throttled) each row's glyph shifts and scales, and the row fades, by its
 distance from the middle of the screen; off under `prefers-reduced-motion`.
-`.about > .glyph-planner` overrides the 500px child clip with 4000px. It also
-teaches the glyph order.
+`.about > .day-timeline` lifts the 500px child clip. It also teaches the
+glyph order.
+
+**The focus area's setup in `scripts.js` returns early on pages without it**
+(every page but home). Before 2026-12-13 it didn't: on why/privacy/planners it
+threw on load, and once the planner page called `refreshFocus()` it threw on
+every save and tick, which left an entry stuck open.
 
 **`.about`'s children clip their overflow** (`overflow: hidden`, needed for the
 clock-only collapse). Anything that moves outside its own box — like the

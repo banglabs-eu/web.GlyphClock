@@ -1000,33 +1000,20 @@ body.clock-only .focus-clear {
   transition: opacity 0.3s ease;
 }
 
-/* The GlyphClock planner below the clock (scripts.js renderTimeline): one row
-   per glyph for the next cycle, with the focus for each half-hour, written
+/* The GlyphClock planner page (planner.html, scripts.js renderTimeline): one
+   row per glyph for the next cycle, with the focus for each half-hour, written
    straight into the list. The glyphs' parallax is set from scripts.js as the
    page scrolls. */
-.about > .glyph-planner {
-  max-height: 4000px; /* .about's children clip at 500px for the clock-only collapse */
-}
-
-.glyph-planner {
-  margin: 1rem 0 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(150, 150, 150, 0.2);
-  border-bottom: 1px solid rgba(150, 150, 150, 0.2);
-}
-
-.glyph-planner__heading {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  text-align: left;
-  margin: 0 0 0.5rem;
+.about > .day-timeline {
+  max-height: none; /* .about's children clip at 500px for the clock-only collapse */
 }
 
 .day-timeline {
   list-style: none;
-  margin: 0;
-  padding: 0 0 2rem;
+  margin: 1rem 0 3rem;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid rgba(150, 150, 150, 0.2);
+  border-bottom: 1px solid rgba(150, 150, 150, 0.2);
 }
 
 .day-row {
@@ -1111,6 +1098,11 @@ body.clock-only .focus-clear {
 
 .day-row__phase:hover .day-row__text {
   border-bottom-color: rgba(150, 150, 150, 0.4);
+}
+
+.day-row__text:focus-visible {
+  outline: none;
+  border-bottom-color: rgba(150, 150, 150, 0.8);
 }
 
 /* The half-hour being written: same line, as an input */
