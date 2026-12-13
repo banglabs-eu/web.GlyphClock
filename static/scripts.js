@@ -39,10 +39,28 @@
         return loadPlan()[abs] || '';
     }
     function getCurrentFocus() { return getFocusFor(nowAbs()); }
+    // 'glyphclock-plan-stamps' maps a phase to when it was last written here
+    // (epoch ms), a cleared one included: js/glyphclock-sync.js sends it with
+    // the text, and the newer write wins on the server. A focus with no stamp
+    // (set before sync existed) loses to any copy the server already has.
+    function loadStamps() {
+        try { return JSON.parse(localStorage.getItem('glyphclock-plan-stamps')) || {}; } catch (e) { return {}; }
+    }
+    function saveStamps(stamps) {
+        try {
+            if (Object.keys(stamps).length) localStorage.setItem('glyphclock-plan-stamps', JSON.stringify(stamps));
+            else localStorage.removeItem('glyphclock-plan-stamps');
+        } catch (e) {}
+    }
     function storeFocus(abs, val) {
         var plan = loadPlan();
+        if ((plan[abs] || '') === (val || '')) return;
         if (val) plan[abs] = val; else delete plan[abs];
         savePlan(plan);
+        var stamps = loadStamps();
+        stamps[abs] = Date.now();
+        saveStamps(stamps);
+        window.dispatchEvent(new CustomEvent('glyphclock:plan-edited', { detail: { phase: abs } }));
     }
     function setFocusFor(abs, val) {
         storeFocus(Math.max(abs, nowAbs()), val);
@@ -50,11 +68,15 @@
     }
     // Forget every focus whose half-hour has passed.
     function dropPast() {
-        var plan = loadPlan(), now = nowAbs(), changed = false;
+        var plan = loadPlan(), stamps = loadStamps(), now = nowAbs(), changed = false, stale = false;
         for (var k in plan) {
             if (!(parseInt(k, 10) >= now)) { delete plan[k]; changed = true; }
         }
+        for (var j in stamps) {
+            if (!(parseInt(j, 10) >= now)) { delete stamps[j]; stale = true; }
+        }
         if (changed) savePlan(plan);
+        if (stale) saveStamps(stamps);
     }
     // 'glyphclock-focus' (until 2026-12-13) was a current focus with no
     // half-hour, carried forward until replaced: it becomes the focus for now.
@@ -900,5 +922,13 @@
             focusAdd.style.display = '';
             setFocusFor(viewedAbs(), '');
         });
+    });
+
+    // The plan changed under this page: js/glyphclock-sync.js brought in what
+    // another device wrote, or another tab of this site wrote to it.
+    function planChangedElsewhere() { renderTimeline(); refreshFocus(); }
+    window.addEventListener('glyphclock:plan-synced', planChangedElsewhere);
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'glyphclock-plan' || e.key === null) planChangedElsewhere();
     });
 })();

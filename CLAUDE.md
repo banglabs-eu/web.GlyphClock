@@ -75,6 +75,8 @@ layouts/partials/head.html    Meta/OG/Twitter/canonical/hreflang/JSON-LD, shared
 layouts/partials/nav.html     Logo, planner link (list icon, `site.GetPage "/planner"`, highlighted on the planner page), dark-mode toggle, language-switcher link list
 static/scripts.js             Client app logic (IIFE): clock, dark mode, nav behavior, focus feature, clock-only fade
 static/js/why-citations.js    Why-page-only: wraps cited researcher names in hoverable links to Snippets
+static/js/glyphclock-sync.js  Planner sync (ES module, home + planner pages only): sign-in line on the planner, exchange with backend.toolkit
+static/js/bl-auth.js          Keycloak OIDC+PKCE helper, a copy of Bang-Labs/infra/keycloak/consumer/bl-auth.js (don't edit here)
 static/css/styles.css         All layout/theme CSS, unchanged from the pre-Hugo site
 static/glyphclock-widget.js   Embeddable widget for OTHER sites — must stay at this exact path (public embed URL)
 static/planners/*.pdf         Printable planner PDFs served for download by the planners page
@@ -201,6 +203,30 @@ Re-rendered from `setFocusFor` and every tick. Parallax: on scroll
 distance from the middle of the screen; off under `prefers-reduced-motion`.
 `.about > .day-timeline` lifts the 500px child clip. It also teaches the
 glyph order.
+
+**Planner sync** (2026-12-13). Signed out, nothing changes and **no request
+leaves the page** — the plan is localStorage only. Under the planner's list,
+`#planSync` (strings `sync_*` in each `planner.md`, passed as `data-*`)
+offers "Sign in to sync"; signed in it reads "Synced as <user>." with Sign
+out. `static/js/glyphclock-sync.js` (a module, loaded by `head.html` on the
+home and planner pages only, so the clock's focus follows too) signs in with
+`bl-auth.js` against Keycloak's public client **`glyphclock`**
+(`silentSso: false`: no `prompt=none` bounce for visitors who only want the
+clock; redirects to `https://glyphclock.bang-labs.eu/*` and
+`http://localhost:1313/*` are registered) and calls backend.toolkit's
+`POST https://toolkit.bang-labs.eu/glyphclock/plan/sync` (`?api=` overrides;
+its `ALLOWED_ORIGINS` includes this site). Protocol: last writer wins per
+half-hour. `storeFocus()` in `scripts.js` stamps each write in
+`glyphclock-plan-stamps` (`{absPhase: epochMs}`, a cleared one included) and
+fires `glyphclock:plan-edited`; the sync sends every phase from now on with
+its stamp (1970 for a focus from before sync, so it loses to any server copy;
+`""` for cleared), applies the merged plan that comes back except where a
+phase was written meanwhile, and fires `glyphclock:plan-synced`, on which
+`scripts.js` re-renders (as it does on another tab's `storage` event). It runs
+~1 s after an edit, on load, when the tab becomes visible, and every minute
+while visible. The Chrome and Firefox extensions sync the same plan through
+the same endpoint; the iPhone app is Snippets task 1515. The privacy page's
+"Planner sync" section describes what is sent — keep it true if this changes.
 
 **The focus area's setup in `scripts.js` returns early on pages without it**
 (every page but home). Before 2026-12-13 it didn't: on why/privacy/planners it

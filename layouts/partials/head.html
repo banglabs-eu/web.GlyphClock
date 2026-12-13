@@ -55,4 +55,6 @@
 </script>
 {{ end }}
 <script defer src="/scripts.js?v={{ now.Unix }}"></script>
+{{/* Planner sync: the clock and the planner show the plan; signed out it makes no request. */}}
+{{ if or .IsHome (eq .Params.layout "planner") }}<script type="module" src="/js/glyphclock-sync.js?v={{ now.Unix }}"></script>{{ end }}
 <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');if(p==='light'||p==='dark'){localStorage.setItem('darkMode',p==='dark');if(p==='dark')document.documentElement.classList.add('dark');return}var d=localStorage.getItem('darkMode');if(d==='true'||(d===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>

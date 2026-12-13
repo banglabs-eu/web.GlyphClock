@@ -3,15 +3,15 @@
   "title": "Pravilnik o zasebnosti | GlyphClock",
   "description": "Pravilnik o zasebnosti za aplikacije GlyphClock za iPhone, iPad in Apple Watch, njihove pripomočke in spletno aplikacijo.",
   "heading": "Pravilnik o zasebnosti",
-  "updated": "Nazadnje posodobljeno: 5. december 2026",
+  "updated": "Nazadnje posodobljeno: 13. december 2026",
   "sections": [
     {
       "heading": "Pregled",
-      "text": "GlyphClock je zasnovan z zasebnostjo kot temeljnim načelom. Aplikacije GlyphClock za iPhone, iPad in Apple Watch, njihovi pripomočki in zapleti ter spletna aplikacija ne zbirajo in ne prenašajo nobenih osebnih podatkov."
+      "text": "GlyphClock je zasnovan z zasebnostjo kot temeljnim načelom. Aplikacije GlyphClock za iPhone, iPad in Apple Watch, njihovi pripomočki in zapleti ter spletna aplikacija ne zbirajo in ne prenašajo nobenih osebnih podatkov. Edina izjema je sinhronizacija načrtovalnika, ki je izklopljena, razen če se prijavite z računom Bang Labs."
     },
     {
       "heading": "Zbiranje podatkov",
-      "text": "GlyphClock ne zbira osebnih podatkov. Aplikacija bere trenutni UTC čas iz vaše naprave, da izračuna, kateri blok glifov prikazati. Ti časovni podatki se uporabljajo lokalno in se nikoli ne pošiljajo na noben strežnik."
+      "text": "GlyphClock ne zbira osebnih podatkov. Aplikacija bere trenutni UTC čas iz vaše naprave, da izračuna, kateri blok glifov prikazati. Ti časovni podatki se uporabljajo lokalno in se nikoli ne pošiljajo na noben strežnik. Sinhronizacija načrtovalnika, ki jo vklopite s prijavo, je opisana spodaj."
     },
     {
       "heading": "Analitika in sledenje",
@@ -19,15 +19,19 @@
     },
     {
       "heading": "Uporaba omrežja",
-      "text": "Aplikacije za iPhone, iPad in Apple Watch, njihovi pripomočki in zapleti delujejo povsem brez povezave in ne pošiljajo nobenih omrežnih zahtev."
+      "text": "Aplikacije za iPhone, iPad in Apple Watch, njihovi pripomočki in zapleti delujejo povsem brez povezave in ne pošiljajo nobenih omrežnih zahtev. Spletno mesto in razširitve brskalnika pošiljajo omrežne zahteve le za sinhronizacijo načrtovalnika in le, ko ste prijavljeni."
     },
     {
       "heading": "Shranjevanje podatkov",
-      "text": "Aplikacija za iPhone in iPad si v vaši napravi zapomni izbrani način prikaza (Dan, Temno ali Noč). Spletna aplikacija lokalno v brskalniku s pomočjo localStorage shranjuje vašo nastavitev temnega načina, besedilo fokusa, ki ga vnesete, in ali je prikazan interval. Nobeden od teh podatkov nikoli ne zapusti vaše naprave."
+      "text": "Aplikacija za iPhone in iPad si v vaši napravi zapomni izbrani način prikaza (Dan, Temno ali Noč). Spletna aplikacija lokalno v brskalniku s pomočjo localStorage shranjuje vašo nastavitev temnega načina, besedilo fokusa, ki ga vnesete, in ali je prikazan interval. Brez prijave noben od teh podatkov ne zapusti vaše naprave; po prijavi se načrtovalnik sinhronizira, kot je opisano v razdelku Sinhronizacija načrtovalnika."
+    },
+    {
+      "heading": "Sinhronizacija načrtovalnika",
+      "text": "Načrtovalnik GlyphClock na spletnem mestu ter v razširitvah za Chrome in Firefox se lahko sinhronizira med vašimi napravami. Sinhronizacija je izklopljena, razen če se prijavite z računom Bang Labs na auth.bang-labs.eu, kjer so shranjeni vaše uporabniško ime, e-poštni naslov in geslo. Po prijavi se fokus, ki ga zapišete za vsako polurno obdobje, čas njegove zadnje spremembe in to, ali je prišel s spletnega mesta ali iz razširitve, pošljejo na lastni strežnik Bang Labs v EU (toolkit.bang-labs.eu) in shranijo z vašim računom. Fokus se s strežnika izbriše, takoj ko se njegovo polurno obdobje konča. Nič se ne deli s tretjimi osebami in se ne uporablja za nič drugega kot za prikaz vašega načrta na vaših napravah. Z odjavo se sinhronizacija ustavi."
     },
     {
       "heading": "Zasebnost otrok",
-      "text": "GlyphClock ne zbira podatkov od nikogar, vključno z otroki, mlajšimi od 13 let."
+      "text": "GlyphClock zavestno ne zbira podatkov otrok, mlajših od 13 let. Sinhronizacija načrtovalnika zahteva račun Bang Labs in je brez njega izklopljena."
     },
     {
       "heading": "Spremembe tega pravilnika",
