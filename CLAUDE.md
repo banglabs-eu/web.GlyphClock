@@ -225,7 +225,11 @@ phase was written meanwhile, and fires `glyphclock:plan-synced`, on which
 `scripts.js` re-renders (as it does on another tab's `storage` event). It runs
 ~1 s after an edit, on load, when the tab becomes visible, and every minute
 while visible. The Chrome and Firefox extensions sync the same plan through
-the same endpoint; the iPhone app is Snippets task 1515. The privacy page's
+the same endpoint, and on this site they also merge their plan with this
+`localStorage` directly (no account needed; per half-hour the later stamp wins,
+then they fire `glyphclock:plan-synced` + `glyphclock:plan-edited` — so keep
+those two event names, the key names and the epoch-ms stamps stable, and keep
+stamping every write in `storeFocus()`); the iPhone app is Snippets task 1515. The privacy page's
 "Planner sync" section describes what is sent — keep it true if this changes.
 
 **The focus area's setup in `scripts.js` returns early on pages without it**
