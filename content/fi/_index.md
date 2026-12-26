@@ -1,7 +1,7 @@
 {
   "layout": "index",
-  "title": "GlyphClock",
-  "description": "Aikavyöhykkeetön aikajärjestelmä, joka jakaa vuorokauden 16 symboliseen lohkoon.",
+  "title": "GlyphClock: keskittymiskello ilman aikavyöhykkeitä",
+  "description": "Ilmainen kello ilman aikavyöhykkeitä. Vuorokausi on jaettu 16 lohkoon, joista jokainen kestää 90 minuuttia ja saa oman emojin. Aseta fokus tälle puolituntiselle tai suunnittele eteenpäin.",
   "heading": "Tietoa GlyphClock",
   "about_desc": "GlyphClock on keskittymistä tarkkuuden sijaan ja päivän hitaampi rytmi. Päivä on jaettu 16 lohkoon, kukin 90 minuuttia, ja jokaista edustaa uniikki emoji-glyfi. Aika etenee 30 minuutin vaiheissa, jotka näytetään yhdellä, kahdella tai kolmella glyfin kopiolla. Aika on sama kaikkialla maailmassa, mutta jokaisen glyfin merkitys muuttuu henkilökohtaiseksi. Perhonen voi tarkoittaa heräämistä yhdelle ja ansaittua taukoa toiselle.<br><br>Voit asettaa fokustekstin, joka pysyy näkyvissä kellon alla muistuttamassa, mitä haluat tehdä nykyisen lohkon aikana.",
   "why_link": "<a href=\"why.html\">Lue lisää: Ajattelu GlyphClockin takana</a>",

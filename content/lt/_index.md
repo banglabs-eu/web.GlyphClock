@@ -1,7 +1,7 @@
 {
   "layout": "index",
-  "title": "GlyphClock",
-  "description": "Laiko sistema be laiko juostų, dalinanti dieną į 16 simbolinių blokų.",
+  "title": "GlyphClock: susikaupimo laikrodis be laiko juostų",
+  "description": "Nemokamas laikrodis be laiko juostų. Diena padalyta į 16 blokų po 90 minučių, kiekvienas su savo jaustuku. Nustatykite fokusą dabartiniam pusvalandžiui arba planuokite iš anksto.",
   "heading": "Apie GlyphClock",
   "about_desc": "GlyphClock yra susikaupimas, o ne tikslumas, ir lėtesnis dienos ritmas. Diena suskirstyta į 16 blokų po 90 minučių, kiekvieną vaizduoja unikalus emoji glifas. Laikas progresuoja 30 minučių fazėmis, rodomoms viena, dviem arba trim glifo kopijomis. Laikas visame pasaulyje yra vienodas, tačiau kiekvieno glifo reikšmė tampa asmenine. Drugelis vienam žmogui gali reikšti pabudimą, o kitam, užtarnautą pertrauką.<br><br>Galite nustatyti fokuso tekstą, kuris lieka matomas po laikrodžiu ir primena, ką norite veikti dabartinio bloko metu.",
   "why_link": "<a href=\"why.html\">Skaityti daugiau: Mąstymas už GlyphClock</a>",

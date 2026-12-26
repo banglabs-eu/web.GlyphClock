@@ -8,5 +8,5 @@
 <p class="about-text">{{ .text | safeHTML }}</p>
 {{ end }}
 
-<p class="about-creator">{{ .Params.footer | safeHTML }}</p>
+<p class="about-creator">{{ replace .Params.footer `href="index.html"` `href="./"` | safeHTML }}</p>
 {{ end }}

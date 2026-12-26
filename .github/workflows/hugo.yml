@@ -32,6 +32,8 @@ jobs:
           sudo dpkg -i /tmp/hugo.deb
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, for the sitemap's lastmod
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

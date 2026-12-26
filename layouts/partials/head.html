@@ -13,6 +13,7 @@
 <meta property="og:image" content="{{ "og-image.png" | absURL }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GlyphClock">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ .Description }}">
@@ -27,32 +28,12 @@
 {{ end }}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/css/styles.css?v={{ now.Unix }}">
-{{ if eq .Kind `home` }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "GlyphClock",
-  "url": "https://glyphclock.bang-labs.eu/",
-  "description": "A timezone-free time system dividing the day into 16 symbolic blocks, designed for focus over precision.",
-  "applicationCategory": "ProductivityApplication",
-  "operatingSystem": "Any",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "sameAs": [
-    "https://chromewebstore.google.com/detail/glyphclock/dnaeobfppjhnicdhofpbjmcpompcjldh",
-    "https://addons.mozilla.org/en-US/firefox/addon/glyphclock/"
-  ],
-  "author": {
-    "@type": "Organization",
-    "name": "Bang Labs",
-    "url": "https://bang-labs.eu"
-  }
-}
-</script>
+{{ if .IsHome }}
+{{/* One graph per language: the site's name for search results, and the app with its stores. */}}
+{{ $org := dict "@type" "Organization" "@id" "https://bang-labs.eu/#organization" "name" "Bang Labs" "url" "https://bang-labs.eu" }}
+{{ $site := dict "@type" "WebSite" "@id" (printf "%s#website" $self) "name" "GlyphClock" "url" $self "inLanguage" .Language.Lang "publisher" $org }}
+{{ $app := dict "@type" "WebApplication" "@id" (printf "%s#app" $self) "name" "GlyphClock" "url" $self "description" .Description "inLanguage" .Language.Lang "image" ("og-image.png" | absURL) "applicationCategory" "ProductivityApplication" "operatingSystem" "Any" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR") "sameAs" (slice "https://apps.apple.com/app/glyphclock/id6843333894" "https://chromewebstore.google.com/detail/glyphclock/dnaeobfppjhnicdhofpbjmcpompcjldh" "https://addons.mozilla.org/en-US/firefox/addon/glyphclock/") "author" $org }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $site $app) | jsonify | safeJS }}</script>
 {{ end }}
 <script defer src="/scripts.js?v={{ now.Unix }}"></script>
 {{/* Planner sync: the clock and the planner show the plan; signed out it makes no request. */}}

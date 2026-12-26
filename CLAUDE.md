@@ -26,6 +26,16 @@ English version. Hugo gives every language its own real URL
 per-language sitemaps, and is purpose-built for exactly this multilingual
 static-site case (more battle-tested than a hand-rolled generator).
 
+### SEO
+
+- The home `title` and `description` in `content/<lang>/_index.md` are what search
+  results show: say what the clock is, not just "GlyphClock". The description is
+  also the app's description in the JSON-LD (`head.html`), so it is translated too.
+- Home pages have one address, `/` or `/<lang>/`. With `uglyURLs`, `.Permalink`
+  gives `/<lang>/index.html`, so trim it wherever a home page is linked.
+- `lastmod` in the sitemaps comes from git (`enableGitInfo`), which is why CI
+  checks out the full history.
+
 ## Local Development
 
 ```bash

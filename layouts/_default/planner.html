@@ -9,5 +9,5 @@
 {{/* Sign in to sync the plan across devices: filled by js/glyphclock-sync.js. */}}
 <div class="plan-sync" id="planSync" hidden data-intro="{{ .Params.sync_intro }}" data-signin="{{ .Params.sync_signin }}" data-signed-in="{{ .Params.sync_signed_in }}" data-signout="{{ .Params.sync_signout }}" data-error="{{ .Params.sync_error }}"></div>
 
-<p class="about-creator">{{ .Params.footer | safeHTML }}</p>
+<p class="about-creator">{{ replace .Params.footer `href="index.html"` `href="./"` | safeHTML }}</p>
 {{ end }}

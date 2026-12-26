@@ -6,6 +6,7 @@ defaultContentLanguageInSubdir = false
 uglyURLs = true
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = false
+enableGitInfo = true  # sitemap lastmod; CI checks out the full history for it
 
 [outputs]
   home = ["HTML"]

@@ -20,7 +20,7 @@
         <button class="nav-btn" id="langSwitcherBtn" aria-label="Change language">{{ .Language.Lang | upper }}</button>
         <div class="lang-switcher__list" id="langSwitcherList" style="display:none">
           {{ range .AllTranslations.ByLanguage }}
-          <a class="lang-switcher__option{{ if eq .Language.Lang $.Language.Lang }} lang-switcher__option--active{{ end }}" href="{{ .Permalink }}">{{ .Language.Label }}</a>
+          <a class="lang-switcher__option{{ if eq .Language.Lang $.Language.Lang }} lang-switcher__option--active{{ end }}" href="{{ if .IsHome }}{{ strings.TrimSuffix `index.html` .Permalink }}{{ else }}{{ .Permalink }}{{ end }}">{{ .Language.Label }}</a>
           {{ end }}
         </div>
       </div>

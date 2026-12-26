@@ -8,6 +8,7 @@
     {{ range .AllTranslations }}
     {{ $href := .Permalink }}{{ if eq .Kind `home` }}{{ $href = strings.TrimSuffix "index.html" $href }}{{ end }}
     <xhtml:link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ $href }}" />
+    {{ if eq .Language.Lang "en" }}<xhtml:link rel="alternate" hreflang="x-default" href="{{ $href }}" />{{ end }}
     {{ end }}
   </url>
   {{ end }}

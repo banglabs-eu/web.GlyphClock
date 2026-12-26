@@ -1,7 +1,7 @@
 {
   "layout": "index",
-  "title": "GlyphClock",
-  "description": "System czasu bez stref czasowych dzielący dzień na 16 symbolicznych bloków.",
+  "title": "GlyphClock: zegar skupienia bez stref czasowych",
+  "description": "Darmowy zegar bez stref czasowych. Dzień dzieli się na 16 bloków po 90 minut, każdy z własnym emoji. Ustaw cel na bieżące pół godziny albo planuj z wyprzedzeniem.",
   "heading": "O GlyphClock",
   "about_desc": "GlyphClock to skupienie zamiast precyzji i wolniejszy rytm dnia. Dzień jest podzielony na 16 bloków po 90 minut, każdy reprezentowany przez unikalny emoji-glif. Czas postępuje w 30-minutowych fazach, pokazywanych przez wyświetlanie jednej, dwóch lub trzech kopii glifu. Czas jest taki sam na całym świecie, ale znaczenie każdego glifu staje się osobiste. Motyl może oznaczać pobudkę dla jednej osoby, a zasłużoną przerwę dla innej.<br><br>Możesz ustawić tekst skupienia, który pozostaje widoczny pod zegarem, przypominając, co chcesz robić podczas bieżącego bloku.",
   "why_link": "<a href=\"why.html\">Czytaj dalej: Myślenie stojące za GlyphClock</a>",
