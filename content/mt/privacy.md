@@ -3,7 +3,7 @@
   "title": "Politika tal-Privatezza | GlyphClock",
   "description": "Politika tal-privatezza għall-apps GlyphClock għal iPhone, iPad u Apple Watch, il-widgets tagħhom u l-app tal-web.",
   "heading": "Politika tal-Privatezza",
-  "updated": "Aġġornat l-aħħar: 13 ta' Diċembru 2026",
+  "updated": "Aġġornat l-aħħar: 29 ta' Diċembru 2026",
   "sections": [
     {
       "heading": "Ħarsa ġenerali",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Ħażna tad-Data",
-      "text": "L-app għal iPhone u iPad tiftakar il-modalità tal-wiri li tagħżel (Jum, Skur jew Lejl) fuq l-apparat tiegħek. L-app tal-web taħżen lokalment fil-browser tiegħek permezz ta' localStorage l-issettjar tal-modalità skura, it-test tal-fokus li tikteb, u jekk l-intervall jintweriex. Mingħajr ma tidħol, l-ebda parti minn din id-data ma titlaq mill-apparat tiegħek; meta tidħol, il-pjanifikatur jiġi sinkronizzat kif deskritt taħt Sinkronizzazzjoni tal-pjanifikatur."
+      "text": "L-app għal iPhone u iPad tiftakar il-modalità tal-wiri li tagħżel (Jum, Skur jew Lejl) fuq l-apparat tiegħek. Taħżen ukoll fuq l-apparat tiegħek il-fokus li tikteb għal kull nofs siegħa, u turih fil-widgets u fuq l-Apple Watch tiegħek. L-app tal-web taħżen lokalment fil-browser tiegħek permezz ta' localStorage l-issettjar tal-modalità skura, it-test tal-fokus li tikteb, u jekk l-intervall jintweriex. Mingħajr ma tidħol, l-ebda parti minn din id-data ma titlaq mill-apparat tiegħek; meta tidħol, il-pjanifikatur jiġi sinkronizzat kif deskritt taħt Sinkronizzazzjoni tal-pjanifikatur."
     },
     {
       "heading": "Sinkronizzazzjoni tal-pjanifikatur",

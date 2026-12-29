@@ -3,7 +3,7 @@
   "title": "Privaatsuspoliitika | GlyphClock",
   "description": "GlyphClocki iPhone'i, iPadi ja Apple Watchi rakenduste, nende vidinate ja veebirakenduse privaatsuspoliitika.",
   "heading": "Privaatsuspoliitika",
-  "updated": "Viimati uuendatud: 13. detsember 2026",
+  "updated": "Viimati uuendatud: 29. detsember 2026",
   "sections": [
     {
       "heading": "Ülevaade",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Andmete salvestamine",
-      "text": "iPhone'i ja iPadi rakendus jätab teie seadmes meelde valitud kuvarežiimi (Päev, Tume või Öö). Veebirakendus salvestab teie tumeda režiimi seade, sisestatud fookusteksti ja selle, kas intervalli näit on kuvatud, lokaalselt teie brauserisse localStorage abil. Sisse logimata ei lahku ükski neist andmetest teie seadmest; sisse logituna sünkroonitakse planeerijat, nagu on kirjeldatud jaotises „Planeerija sünkroonimine“."
+      "text": "iPhone'i ja iPadi rakendus jätab teie seadmes meelde valitud kuvarežiimi (Päev, Tume või Öö). Samuti salvestab see teie seadmesse iga pooltunni jaoks kirjutatud fookuse ning näitab seda vidinates ja teie Apple Watchis. Veebirakendus salvestab teie tumeda režiimi seade, sisestatud fookusteksti ja selle, kas intervalli näit on kuvatud, lokaalselt teie brauserisse localStorage abil. Sisse logimata ei lahku ükski neist andmetest teie seadmest; sisse logituna sünkroonitakse planeerijat, nagu on kirjeldatud jaotises „Planeerija sünkroonimine“."
     },
     {
       "heading": "Planeerija sünkroonimine",

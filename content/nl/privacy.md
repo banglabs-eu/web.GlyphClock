@@ -3,7 +3,7 @@
   "title": "Privacybeleid | GlyphClock",
   "description": "Privacybeleid voor de GlyphClock-apps voor iPhone, iPad en Apple Watch, hun widgets en de webapp.",
   "heading": "Privacybeleid",
-  "updated": "Laatst bijgewerkt: 13 december 2026",
+  "updated": "Laatst bijgewerkt: 29 december 2026",
   "sections": [
     {
       "heading": "Overzicht",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Gegevensopslag",
-      "text": "De app voor iPhone en iPad onthoudt de gekozen weergavemodus (Dag, Donker of Nacht) op uw apparaat. De webapp slaat uw instelling voor de donkere modus, de focustekst die u typt en of de intervalweergave zichtbaar is lokaal op in uw browser via localStorage. Zonder in te loggen verlaat geen van deze gegevens uw apparaat; ingelogd wordt de planner gesynchroniseerd zoals beschreven onder Planner synchroniseren."
+      "text": "De app voor iPhone en iPad onthoudt de gekozen weergavemodus (Dag, Donker of Nacht) op uw apparaat. De app bewaart ook de focus die u voor elk halfuur invult op uw apparaat en toont die in de widgets en op uw Apple Watch. De webapp slaat uw instelling voor de donkere modus, de focustekst die u typt en of de intervalweergave zichtbaar is lokaal op in uw browser via localStorage. Zonder in te loggen verlaat geen van deze gegevens uw apparaat; ingelogd wordt de planner gesynchroniseerd zoals beschreven onder Planner synchroniseren."
     },
     {
       "heading": "Planner synchroniseren",

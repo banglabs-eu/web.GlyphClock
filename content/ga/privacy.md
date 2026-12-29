@@ -3,7 +3,7 @@
   "title": "Polasaí Príobháideachta | GlyphClock",
   "description": "Polasaí príobháideachta d'aipeanna GlyphClock do iPhone, iPad agus Apple Watch, a ngiuirléidí agus an aip ghréasáin.",
   "heading": "Polasaí Príobháideachta",
-  "updated": "Nuashonraithe go deireanach: 13 Nollaig 2026",
+  "updated": "Nuashonraithe go deireanach: 29 Nollaig 2026",
   "sections": [
     {
       "heading": "Forbhreathnú",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Stóráil Sonraí",
-      "text": "Coinníonn an aip do iPhone agus iPad cuimhne ar an mód taispeána a roghnaigh tú (Lá, Dorcha nó Oíche) ar do ghléas. Stórálann an aip ghréasáin do shocrú mód dorcha, an téacs fócais a chlóscríobhann tú, agus cé acu an dtaispeántar an t-eatramh nó nach dtaispeántar, go háitiúil i do bhrabhsálaí ag úsáid localStorage. Gan síniú isteach, ní fhágann aon chuid de na sonraí seo do ghléas; agus tú sínithe isteach, sioncronaítear an pleanálaí mar a mhínítear faoi Sioncronú an phleanálaí."
+      "text": "Coinníonn an aip do iPhone agus iPad cuimhne ar an mód taispeána a roghnaigh tú (Lá, Dorcha nó Oíche) ar do ghléas. Stórálann sí freisin ar do ghléas an fócas a scríobhann tú do gach leathuair, agus taispeánann sí é sna giuirléidí agus ar d'Apple Watch. Stórálann an aip ghréasáin do shocrú mód dorcha, an téacs fócais a chlóscríobhann tú, agus cé acu an dtaispeántar an t-eatramh nó nach dtaispeántar, go háitiúil i do bhrabhsálaí ag úsáid localStorage. Gan síniú isteach, ní fhágann aon chuid de na sonraí seo do ghléas; agus tú sínithe isteach, sioncronaítear an pleanálaí mar a mhínítear faoi Sioncronú an phleanálaí."
     },
     {
       "heading": "Sioncronú an phleanálaí",

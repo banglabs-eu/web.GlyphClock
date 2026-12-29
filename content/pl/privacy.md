@@ -3,7 +3,7 @@
   "title": "Polityka prywatności | GlyphClock",
   "description": "Polityka prywatności aplikacji GlyphClock na iPhone'a, iPada i Apple Watch, ich widżetów oraz aplikacji webowej.",
   "heading": "Polityka prywatności",
-  "updated": "Ostatnia aktualizacja: 13 grudnia 2026",
+  "updated": "Ostatnia aktualizacja: 29 grudnia 2026",
   "sections": [
     {
       "heading": "Przegląd",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Przechowywanie danych",
-      "text": "Aplikacja na iPhone'a i iPada zapamiętuje na urządzeniu wybrany tryb wyświetlania (Dzień, Ciemny lub Noc). Aplikacja webowa przechowuje lokalnie w przeglądarce za pomocą localStorage ustawienie trybu ciemnego, wpisany tekst skupienia oraz informację, czy wyświetlany jest interwał. Bez logowania żadne z tych danych nie opuszczają urządzenia; po zalogowaniu planer jest synchronizowany zgodnie z opisem w sekcji Synchronizacja planera."
+      "text": "Aplikacja na iPhone'a i iPada zapamiętuje na urządzeniu wybrany tryb wyświetlania (Dzień, Ciemny lub Noc). Przechowuje też na urządzeniu skupienie wpisane na każde pół godziny i pokazuje je w widżetach oraz na Twoim Apple Watch. Aplikacja webowa przechowuje lokalnie w przeglądarce za pomocą localStorage ustawienie trybu ciemnego, wpisany tekst skupienia oraz informację, czy wyświetlany jest interwał. Bez logowania żadne z tych danych nie opuszczają urządzenia; po zalogowaniu planer jest synchronizowany zgodnie z opisem w sekcji Synchronizacja planera."
     },
     {
       "heading": "Synchronizacja planera",

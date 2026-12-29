@@ -3,7 +3,7 @@
   "title": "Politique de confidentialité | GlyphClock",
   "description": "Politique de confidentialité des apps GlyphClock pour iPhone, iPad et Apple Watch, de leurs widgets et de l'application web.",
   "heading": "Politique de confidentialité",
-  "updated": "Dernière mise à jour : 13 décembre 2026",
+  "updated": "Dernière mise à jour : 29 décembre 2026",
   "sections": [
     {
       "heading": "Aperçu",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Stockage des données",
-      "text": "L'app pour iPhone et iPad mémorise sur votre appareil le mode d'affichage choisi (Jour, Sombre ou Nuit). L'application web stocke localement dans votre navigateur, via localStorage, votre réglage du mode sombre, le texte de concentration que vous saisissez et l'affichage ou non de l'intervalle. Sans connexion, aucune de ces données ne quitte votre appareil ; une fois connecté, le planificateur est synchronisé comme décrit dans « Synchronisation du planificateur »."
+      "text": "L'app pour iPhone et iPad mémorise sur votre appareil le mode d'affichage choisi (Jour, Sombre ou Nuit). Elle enregistre aussi sur votre appareil le focus que vous écrivez pour chaque demi-heure, et l'affiche dans les widgets et sur votre Apple Watch. L'application web stocke localement dans votre navigateur, via localStorage, votre réglage du mode sombre, le texte de concentration que vous saisissez et l'affichage ou non de l'intervalle. Sans connexion, aucune de ces données ne quitte votre appareil ; une fois connecté, le planificateur est synchronisé comme décrit dans « Synchronisation du planificateur »."
     },
     {
       "heading": "Synchronisation du planificateur",

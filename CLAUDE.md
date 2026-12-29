@@ -239,7 +239,8 @@ the same endpoint, and on this site they also merge their plan with this
 `localStorage` directly (no account needed; per half-hour the later stamp wins,
 then they fire `glyphclock:plan-synced` + `glyphclock:plan-edited` — so keep
 those two event names, the key names and the epoch-ms stamps stable, and keep
-stamping every write in `storeFocus()`); the iPhone app is Snippets task 1515. The privacy page's
+stamping every write in `storeFocus()`); the iPhone app keeps its own plan
+and does not sync (owner, 2026-12-29). The privacy page's
 "Planner sync" section describes what is sent — keep it true if this changes.
 
 **The focus area's setup in `scripts.js` returns early on pages without it**

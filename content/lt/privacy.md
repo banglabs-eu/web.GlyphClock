@@ -3,7 +3,7 @@
   "title": "Privatumo politika | GlyphClock",
   "description": "GlyphClock programų, skirtų iPhone, iPad ir Apple Watch, jų valdiklių ir žiniatinklio programos privatumo politika.",
   "heading": "Privatumo politika",
-  "updated": "Paskutinį kartą atnaujinta: 2026 m. gruodžio 13 d.",
+  "updated": "Paskutinį kartą atnaujinta: 2026 m. gruodžio 29 d.",
   "sections": [
     {
       "heading": "Apžvalga",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Duomenų saugojimas",
-      "text": "iPhone ir iPad programa jūsų įrenginyje įsimena pasirinktą rodinio režimą (Diena, Tamsus arba Naktis). Žiniatinklio programa jūsų naršyklėje lokaliai, naudodama localStorage, saugo tamsaus režimo nuostatą, jūsų įvestą dėmesio tekstą ir tai, ar rodomas intervalas. Neprisijungus nė vieni iš šių duomenų nepalieka jūsų įrenginio; prisijungus planuoklis sinchronizuojamas, kaip aprašyta skyriuje „Planuoklio sinchronizavimas“."
+      "text": "iPhone ir iPad programa jūsų įrenginyje įsimena pasirinktą rodinio režimą (Diena, Tamsus arba Naktis). Ji taip pat jūsų įrenginyje saugo kiekvienam pusvalandžiui įrašytą dėmesio tekstą ir rodo jį valdikliuose bei jūsų Apple Watch laikrodyje. Žiniatinklio programa jūsų naršyklėje lokaliai, naudodama localStorage, saugo tamsaus režimo nuostatą, jūsų įvestą dėmesio tekstą ir tai, ar rodomas intervalas. Neprisijungus nė vieni iš šių duomenų nepalieka jūsų įrenginio; prisijungus planuoklis sinchronizuojamas, kaip aprašyta skyriuje „Planuoklio sinchronizavimas“."
     },
     {
       "heading": "Planuoklio sinchronizavimas",

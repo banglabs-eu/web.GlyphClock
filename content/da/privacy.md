@@ -3,7 +3,7 @@
   "title": "Privatlivspolitik | GlyphClock",
   "description": "Privatlivspolitik for GlyphClock-apps til iPhone, iPad og Apple Watch, deres widgets og webappen.",
   "heading": "Privatlivspolitik",
-  "updated": "Sidst opdateret: 13. december 2026",
+  "updated": "Sidst opdateret: 29. december 2026",
   "sections": [
     {
       "heading": "Oversigt",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Datalagring",
-      "text": "Appen til iPhone og iPad husker din valgte visning (Dag, Mørk eller Nat) på din enhed. Webappen gemmer din indstilling for mørk tilstand, den fokustekst, du skriver, og om intervalvisningen er slået til, lokalt i din browser via localStorage. Når du ikke er logget ind, forlader ingen af disse data din enhed; når du er logget ind, synkroniseres planlæggeren som beskrevet under Synkronisering af planlæggeren."
+      "text": "Appen til iPhone og iPad husker din valgte visning (Dag, Mørk eller Nat) på din enhed. Den gemmer også det fokus, du skriver for hver halve time, på din enhed og viser det i widgets og på dit Apple Watch. Webappen gemmer din indstilling for mørk tilstand, den fokustekst, du skriver, og om intervalvisningen er slået til, lokalt i din browser via localStorage. Når du ikke er logget ind, forlader ingen af disse data din enhed; når du er logget ind, synkroniseres planlæggeren som beskrevet under Synkronisering af planlæggeren."
     },
     {
       "heading": "Synkronisering af planlæggeren",

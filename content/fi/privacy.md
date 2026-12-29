@@ -3,7 +3,7 @@
   "title": "Tietosuojakäytäntö | GlyphClock",
   "description": "Tietosuojakäytäntö GlyphClockin iPhone-, iPad- ja Apple Watch -sovelluksille, niiden widgeteille ja verkkosovellukselle.",
   "heading": "Tietosuojakäytäntö",
-  "updated": "Viimeksi päivitetty: 13. joulukuuta 2026",
+  "updated": "Viimeksi päivitetty: 29. joulukuuta 2026",
   "sections": [
     {
       "heading": "Yleiskatsaus",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Tietojen tallennus",
-      "text": "iPhone- ja iPad-sovellus muistaa valitsemasi näyttötilan (Päivä, Tumma tai Yö) laitteellasi. Verkkosovellus tallentaa tumman tilan asetuksesi, kirjoittamasi fokustekstin ja sen, onko välinäyttö näkyvissä, paikallisesti selaimeen localStoragen avulla. Kirjautumatta mikään näistä tiedoista ei poistu laitteeltasi; kirjautuneena suunnittelija synkronoidaan kohdassa Suunnittelijan synkronointi kuvatulla tavalla."
+      "text": "iPhone- ja iPad-sovellus muistaa valitsemasi näyttötilan (Päivä, Tumma tai Yö) laitteellasi. Se tallentaa laitteellesi myös kullekin puolituntiselle kirjoittamasi fokuksen ja näyttää sen widgeteissä ja Apple Watchissasi. Verkkosovellus tallentaa tumman tilan asetuksesi, kirjoittamasi fokustekstin ja sen, onko välinäyttö näkyvissä, paikallisesti selaimeen localStoragen avulla. Kirjautumatta mikään näistä tiedoista ei poistu laitteeltasi; kirjautuneena suunnittelija synkronoidaan kohdassa Suunnittelijan synkronointi kuvatulla tavalla."
     },
     {
       "heading": "Suunnittelijan synkronointi",

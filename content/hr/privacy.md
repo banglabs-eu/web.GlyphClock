@@ -3,7 +3,7 @@
   "title": "Pravila privatnosti | GlyphClock",
   "description": "Pravila o privatnosti za GlyphClock aplikacije za iPhone, iPad i Apple Watch, njihove widgete i web aplikaciju.",
   "heading": "Pravila privatnosti",
-  "updated": "Posljednje ažuriranje: 13. prosinca 2026.",
+  "updated": "Posljednje ažuriranje: 29. prosinca 2026.",
   "sections": [
     {
       "heading": "Pregled",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Pohrana podataka",
-      "text": "Aplikacija za iPhone i iPad pamti odabrani način prikaza (Dan, Tamno ili Noć) na vašem uređaju. Web aplikacija lokalno u vašem pregledniku pomoću localStorage pohranjuje vašu postavku tamnog načina, tekst fokusa koji upišete i je li prikazan interval. Bez prijave nijedan od tih podataka ne napušta vaš uređaj; nakon prijave planer se sinkronizira kako je opisano u odjeljku Sinkronizacija planera."
+      "text": "Aplikacija za iPhone i iPad pamti odabrani način prikaza (Dan, Tamno ili Noć) na vašem uređaju. Na vašem uređaju pohranjuje i fokus koji upišete za svakih pola sata te ga prikazuje u widgetima i na vašem Apple Watchu. Web aplikacija lokalno u vašem pregledniku pomoću localStorage pohranjuje vašu postavku tamnog načina, tekst fokusa koji upišete i je li prikazan interval. Bez prijave nijedan od tih podataka ne napušta vaš uređaj; nakon prijave planer se sinkronizira kako je opisano u odjeljku Sinkronizacija planera."
     },
     {
       "heading": "Sinkronizacija planera",

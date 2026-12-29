@@ -3,7 +3,7 @@
   "title": "Privātuma politika | GlyphClock",
   "description": "Konfidencialitātes politika GlyphClock lietotnēm iPhone, iPad un Apple Watch, to logrīkiem un tīmekļa lietotnei.",
   "heading": "Privātuma politika",
-  "updated": "Pēdējo reizi atjaunināts: 2026. gada 13. decembris",
+  "updated": "Pēdējo reizi atjaunināts: 2026. gada 29. decembris",
   "sections": [
     {
       "heading": "Pārskats",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Datu glabāšana",
-      "text": "iPhone un iPad lietotne jūsu ierīcē atceras izvēlēto attēlojuma režīmu (Diena, Tumšs vai Nakts). Tīmekļa lietotne lokāli jūsu pārlūkprogrammā, izmantojot localStorage, saglabā tumšā režīma iestatījumu, jūsu ievadīto fokusa tekstu un to, vai tiek rādīts intervāls. Bez pierakstīšanās neviens no šiem datiem neatstāj jūsu ierīci; pēc pierakstīšanās plānotājs tiek sinhronizēts, kā aprakstīts sadaļā “Plānotāja sinhronizācija”."
+      "text": "iPhone un iPad lietotne jūsu ierīcē atceras izvēlēto attēlojuma režīmu (Diena, Tumšs vai Nakts). Tā arī saglabā jūsu ierīcē fokusu, ko ierakstāt katrai pusstundai, un rāda to logrīkos un jūsu Apple Watch pulkstenī. Tīmekļa lietotne lokāli jūsu pārlūkprogrammā, izmantojot localStorage, saglabā tumšā režīma iestatījumu, jūsu ievadīto fokusa tekstu un to, vai tiek rādīts intervāls. Bez pierakstīšanās neviens no šiem datiem neatstāj jūsu ierīci; pēc pierakstīšanās plānotājs tiek sinhronizēts, kā aprakstīts sadaļā “Plānotāja sinhronizācija”."
     },
     {
       "heading": "Plānotāja sinhronizācija",

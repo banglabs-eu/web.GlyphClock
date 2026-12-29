@@ -3,7 +3,7 @@
   "title": "Zásady ochrany osobních údajů | GlyphClock",
   "description": "Zásady ochrany soukromí aplikací GlyphClock pro iPhone, iPad a Apple Watch, jejich widgetů a webové aplikace.",
   "heading": "Zásady ochrany osobních údajů",
-  "updated": "Poslední aktualizace: 13. prosince 2026",
+  "updated": "Poslední aktualizace: 29. prosince 2026",
   "sections": [
     {
       "heading": "Přehled",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Ukládání dat",
-      "text": "Aplikace pro iPhone a iPad si ve vašem zařízení pamatuje zvolený režim zobrazení (Den, Tmavý nebo Noc). Webová aplikace ukládá lokálně v prohlížeči pomocí localStorage vaše nastavení tmavého režimu, text zaměření, který napíšete, a to, zda je zobrazen údaj o intervalu. Bez přihlášení žádná z těchto dat neopustí vaše zařízení; po přihlášení se plánovač synchronizuje, jak je popsáno v části Synchronizace plánovače."
+      "text": "Aplikace pro iPhone a iPad si ve vašem zařízení pamatuje zvolený režim zobrazení (Den, Tmavý nebo Noc). Ukládá také ve vašem zařízení zaměření, které napíšete pro každou půlhodinu, a zobrazuje ho ve widgetech a na vašich Apple Watch. Webová aplikace ukládá lokálně v prohlížeči pomocí localStorage vaše nastavení tmavého režimu, text zaměření, který napíšete, a to, zda je zobrazen údaj o intervalu. Bez přihlášení žádná z těchto dat neopustí vaše zařízení; po přihlášení se plánovač synchronizuje, jak je popsáno v části Synchronizace plánovače."
     },
     {
       "heading": "Synchronizace plánovače",

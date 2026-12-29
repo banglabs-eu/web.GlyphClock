@@ -3,7 +3,7 @@
   "title": "Politica de confidențialitate | GlyphClock",
   "description": "Politica de confidențialitate pentru aplicațiile GlyphClock pentru iPhone, iPad și Apple Watch, widgeturile lor și aplicația web.",
   "heading": "Politica de confidențialitate",
-  "updated": "Ultima actualizare: 13 decembrie 2026",
+  "updated": "Ultima actualizare: 29 decembrie 2026",
   "sections": [
     {
       "heading": "Prezentare generală",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Stocarea datelor",
-      "text": "Aplicația pentru iPhone și iPad reține pe dispozitivul dvs. modul de afișare ales (Zi, Întunecat sau Noapte). Aplicația web stochează local în browserul dvs., folosind localStorage, setarea modului întunecat, textul de concentrare pe care îl introduceți și dacă intervalul este afișat. Fără conectare, niciuna dintre aceste date nu părăsește dispozitivul dvs.; după conectare, planificatorul este sincronizat așa cum este descris la Sincronizarea planificatorului."
+      "text": "Aplicația pentru iPhone și iPad reține pe dispozitivul dvs. modul de afișare ales (Zi, Întunecat sau Noapte). De asemenea, stochează pe dispozitivul dvs. focusul pe care îl scrieți pentru fiecare jumătate de oră și îl afișează în widgeturi și pe Apple Watch-ul dvs. Aplicația web stochează local în browserul dvs., folosind localStorage, setarea modului întunecat, textul de concentrare pe care îl introduceți și dacă intervalul este afișat. Fără conectare, niciuna dintre aceste date nu părăsește dispozitivul dvs.; după conectare, planificatorul este sincronizat așa cum este descris la Sincronizarea planificatorului."
     },
     {
       "heading": "Sincronizarea planificatorului",

@@ -3,7 +3,7 @@
   "title": "Integritetspolicy | GlyphClock",
   "description": "Integritetspolicy för GlyphClock-apparna för iPhone, iPad och Apple Watch, deras widgetar och webbappen.",
   "heading": "Integritetspolicy",
-  "updated": "Senast uppdaterad: 13 december 2026",
+  "updated": "Senast uppdaterad: 29 december 2026",
   "sections": [
     {
       "heading": "Översikt",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Datalagring",
-      "text": "Appen för iPhone och iPad kommer ihåg ditt valda visningsläge (Dag, Mörk eller Natt) på din enhet. Webbappen lagrar din inställning för mörkt läge, fokustexten du skriver och om intervallvisningen visas, lokalt i din webbläsare via localStorage. Utloggad lämnar ingen av dessa data din enhet; inloggad synkas planeraren som beskrivs under Synkning av planeraren."
+      "text": "Appen för iPhone och iPad kommer ihåg ditt valda visningsläge (Dag, Mörk eller Natt) på din enhet. Den sparar också fokusen du skriver för varje halvtimme på din enhet och visar den i widgetarna och på din Apple Watch. Webbappen lagrar din inställning för mörkt läge, fokustexten du skriver och om intervallvisningen visas, lokalt i din webbläsare via localStorage. Utloggad lämnar ingen av dessa data din enhet; inloggad synkas planeraren som beskrivs under Synkning av planeraren."
     },
     {
       "heading": "Synkning av planeraren",

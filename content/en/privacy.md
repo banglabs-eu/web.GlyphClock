@@ -3,7 +3,7 @@
   "title": "Privacy Policy | GlyphClock",
   "description": "Privacy policy for the GlyphClock apps for iPhone, iPad and Apple Watch, their widgets, and the web app.",
   "heading": "Privacy Policy",
-  "updated": "Last updated: 13 December 2026",
+  "updated": "Last updated: 29 December 2026",
   "sections": [
     {
       "heading": "Overview",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Data Storage",
-      "text": "The iPhone and iPad app remembers your chosen display mode (Day, Dark or Night) on your device. The web app stores your dark mode setting, the focus text you type, and whether the interval readout is shown, locally in your browser using localStorage. Signed out, none of this data leaves your device; signed in, the planner is synced as described under Planner sync."
+      "text": "The iPhone and iPad app remembers your chosen display mode (Day, Dark or Night) on your device. It also stores the focus you write for each half-hour on your device, and shows it in the widgets and on your Apple Watch. The web app stores your dark mode setting, the focus text you type, and whether the interval readout is shown, locally in your browser using localStorage. Signed out, none of this data leaves your device; signed in, the planner is synced as described under Planner sync."
     },
     {
       "heading": "Planner sync",

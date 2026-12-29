@@ -3,7 +3,7 @@
   "title": "Adatvédelmi irányelvek | GlyphClock",
   "description": "Adatvédelmi irányelvek a GlyphClock iPhone-, iPad- és Apple Watch-alkalmazásaihoz, azok widgetjeihez és a webalkalmazáshoz.",
   "heading": "Adatvédelmi irányelvek",
-  "updated": "Utolsó frissítés: 2026. december 13.",
+  "updated": "Utolsó frissítés: 2026. december 29.",
   "sections": [
     {
       "heading": "Áttekintés",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Adattárolás",
-      "text": "Az iPhone- és iPad-alkalmazás az eszközén megjegyzi a kiválasztott megjelenítési módot (Nappal, Sötét vagy Éjszaka). A webalkalmazás a sötét mód beállítását, a beírt fókuszszöveget és azt, hogy látható-e az intervallum, helyben tárolja a böngészőjében a localStorage segítségével. Bejelentkezés nélkül ezek közül egyik adat sem hagyja el az eszközét; bejelentkezve a tervező a „Tervező szinkronizálása” részben leírtak szerint szinkronizálódik."
+      "text": "Az iPhone- és iPad-alkalmazás az eszközén megjegyzi a kiválasztott megjelenítési módot (Nappal, Sötét vagy Éjszaka). Az eszközén tárolja az egyes félórákhoz beírt fókuszt is, és megjeleníti a widgetekben és az Apple Watchon. A webalkalmazás a sötét mód beállítását, a beírt fókuszszöveget és azt, hogy látható-e az intervallum, helyben tárolja a böngészőjében a localStorage segítségével. Bejelentkezés nélkül ezek közül egyik adat sem hagyja el az eszközét; bejelentkezve a tervező a „Tervező szinkronizálása” részben leírtak szerint szinkronizálódik."
     },
     {
       "heading": "Tervező szinkronizálása",

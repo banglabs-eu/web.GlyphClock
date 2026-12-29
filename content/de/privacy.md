@@ -3,7 +3,7 @@
   "title": "Datenschutzrichtlinie | GlyphClock",
   "description": "Datenschutzrichtlinie für die GlyphClock-Apps für iPhone, iPad und Apple Watch, ihre Widgets und die Web-App.",
   "heading": "Datenschutzrichtlinie",
-  "updated": "Zuletzt aktualisiert: 13. Dezember 2026",
+  "updated": "Zuletzt aktualisiert: 29. Dezember 2026",
   "sections": [
     {
       "heading": "Überblick",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Datenspeicherung",
-      "text": "Die App für iPhone und iPad merkt sich den gewählten Anzeigemodus (Tag, Dunkel oder Nacht) auf Ihrem Gerät. Die Web-App speichert Ihre Einstellung für den Dunkelmodus, den von Ihnen eingegebenen Fokustext und ob die Intervallanzeige eingeblendet ist, lokal in Ihrem Browser über localStorage. Ohne Anmeldung verlassen diese Daten Ihr Gerät nie; angemeldet wird der Planer synchronisiert, wie unter „Synchronisierung des Planers“ beschrieben."
+      "text": "Die App für iPhone und iPad merkt sich den gewählten Anzeigemodus (Tag, Dunkel oder Nacht) auf Ihrem Gerät. Sie speichert außerdem den Fokus, den Sie für jede halbe Stunde eingeben, auf Ihrem Gerät und zeigt ihn in den Widgets und auf Ihrer Apple Watch an. Die Web-App speichert Ihre Einstellung für den Dunkelmodus, den von Ihnen eingegebenen Fokustext und ob die Intervallanzeige eingeblendet ist, lokal in Ihrem Browser über localStorage. Ohne Anmeldung verlassen diese Daten Ihr Gerät nie; angemeldet wird der Planer synchronisiert, wie unter „Synchronisierung des Planers“ beschrieben."
     },
     {
       "heading": "Synchronisierung des Planers",
